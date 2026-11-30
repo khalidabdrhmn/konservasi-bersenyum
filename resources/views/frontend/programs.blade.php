@@ -5,22 +5,17 @@
 
 @section('content')
 
+<section class="page-hero">
+    <div class="container page-hero-content">
+        <span class="page-hero-kicker">Program &amp; Kegiatan</span>
+        <h1>Ruang untuk bergerak dan bertumbuh.</h1>
+        <p>Berbagai inisiatif yang membuka ruang kolaborasi dan memberi dampak positif bagi masyarakat.</p>
+    </div>
+</section>
+
 <section class="content-section">
 
     <div class="container">
-
-        <div class="text-center mb-5">
-
-            <h1 class="section-title">
-                Program Kami
-            </h1>
-
-            <p class="text-secondary">
-                Program dan kegiatan Konservasi Bersenyum.
-            </p>
-
-        </div>
-
         <div class="row g-4">
 
             @forelse($programs as $program)
@@ -41,7 +36,7 @@
                                 {{ $program->category }}
                             </span>
 
-                            <h5 class="fw-bold">
+                            <h5 class="editorial-heading fs-4">
                                 {{ $program->title }}
                             </h5>
 

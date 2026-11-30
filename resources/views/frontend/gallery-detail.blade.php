@@ -5,38 +5,28 @@
 
 @section('content')
 
+<section class="page-hero">
+    <div class="container page-hero-content">
+        <span class="page-hero-kicker">
+            {{ $gallery->event_date
+                ? \Carbon\Carbon::parse($gallery->event_date)->format('d F Y')
+                : 'Dokumentasi Kegiatan' }}
+        </span>
+        <h1>{{ $gallery->title }}</h1>
+    </div>
+</section>
+
 <section class="content-section">
 
     <div class="container">
 
-        <a href="{{ route('frontend.galleries') }}"
-           class="text-decoration-none"
-           style="color: var(--primary); text-decoration:none">
-
-            <i class="bi bi-arrow-left"></i>
-            Kembali ke Galeri
-
+        <a href="{{ route('frontend.galleries') }}" class="editorial-link">
+            <i class="bi bi-arrow-left"></i> Kembali ke Galeri
         </a>
 
         <div class="row justify-content-center mt-4">
 
             <div class="col-lg-9">
-
-                <div class="text-center mb-4">
-
-                    <h1 class="section-title">
-                        {{ $gallery->title }}
-                    </h1>
-
-                    <p class="text-secondary">
-
-                        {{ $gallery->event_date
-                            ? \Carbon\Carbon::parse($gallery->event_date)->format('d F Y')
-                            : 'Dokumentasi Kegiatan' }}
-
-                    </p>
-
-                </div>
 
                 @if($gallery->items->count() > 0)
                 <div class="row g-3">
@@ -45,10 +35,10 @@
                         <figure class="mb-0">
                             @if($item->media_type === 'image')
                             <img src="{{ Storage::url($item->file_path) }}"
-                                 class="img-fluid rounded-4 w-100 shadow-sm"
+                                 class="editorial-image"
                                  alt="{{ $item->alt_text ?? $gallery->title }}">
                             @elseif($item->media_type === 'video')
-                            <video class="w-100 rounded-4 shadow-sm" controls>
+                            <video class="w-100" controls>
                                 <source src="{{ Storage::url($item->file_path) }}">
                             </video>
                             @else
@@ -67,11 +57,11 @@
                 @else
                 <img
                     src="{{ $gallery->image ? Storage::url($gallery->image) : asset('storage/images/placeholder.png') }}"
-                    class="img-fluid rounded-4 w-100 shadow-sm"
+                    class="editorial-image"
                     alt="{{ $gallery->title }}">
                 @endif
 
-                <div class="mt-4"
+                <div class="mt-4 text-secondary"
                      style="line-height:1.9;white-space:pre-line">
 
                     {{ $gallery->description }}

@@ -3,23 +3,34 @@
 @section('title', 'Kontak | Konservasi Bersenyum')
 
 @section('content')
+<section class="page-hero">
+    <div class="container page-hero-content">
+        <span class="page-hero-kicker">Mari terhubung</span>
+        <h1>Ada yang ingin didiskusikan?</h1>
+        <p>Kami terbuka untuk pertanyaan, kolaborasi, dan informasi kegiatan.</p>
+    </div>
+</section>
+
 <section class="content-section">
     <div class="container">
         <div class="row g-5">
             <div class="col-lg-5">
-                <h1 class="section-title mb-3">Hubungi Kami</h1>
-                <p class="text-secondary">Kirim pertanyaan, proposal kemitraan, atau informasi kegiatan kepada Konservasi Bersenyum.</p>
-                <div class="mt-4">
-                    <p><strong>Email:</strong> {{ $profile->email ?? '-' }}</p>
-                    <p><strong>Telepon:</strong> {{ $profile->phone ?? '-' }}</p>
-                    <p><strong>Alamat:</strong> {{ $profile->address ?? '-' }}</p>
+                <div class="editorial-panel h-100">
+                    <span class="editorial-kicker">Kontak</span>
+                    <h2 class="editorial-heading mb-3">Mari mulai percakapan.</h2>
+                    <p class="text-secondary">Kirim pertanyaan, proposal kemitraan, atau informasi kegiatan kepada Konservasi Bersenyum.</p>
+                    <div class="mt-4">
+                        <p><strong>Email:</strong> {{ $profile->email ?? '-' }}</p>
+                        <p><strong>Telepon:</strong> {{ $profile->phone ?? '-' }}</p>
+                        <p class="mb-0"><strong>Alamat:</strong> {{ $profile->address ?? '-' }}</p>
+                    </div>
                 </div>
             </div>
             <div class="col-lg-7">
                 @if(session('success'))
                     <div class="alert alert-success">{{ session('success') }}</div>
                 @endif
-                <form method="POST" action="{{ route('frontend.contact.store') }}" class="card border-0 shadow-sm p-4">
+                <form method="POST" action="{{ route('frontend.contact.store') }}" class="editorial-panel">
                     @csrf
                     <div class="row g-3">
                         <div class="col-md-6">

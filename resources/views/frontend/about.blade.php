@@ -4,25 +4,20 @@
 
 @section('content')
 
+<section class="page-hero">
+    <div class="container page-hero-content">
+        <span class="page-hero-kicker">Tentang Organisasi</span>
+        <h1>Tumbuh bersama, berdampak nyata.</h1>
+        <p>{{ $profile->tagline ?? 'Mengenal lebih dekat Konservasi Bersenyum dan perjalanan kami.' }}</p>
+    </div>
+</section>
+
 {{-- =========================
      TENTANG KAMI
      ========================= --}}
 <section class="content-section">
 
     <div class="container">
-
-        <div class="text-center mb-5">
-
-            <h1 class="section-title">
-                Tentang Kami
-            </h1>
-
-            <p class="text-secondary">
-                {{ $profile->tagline ?? 'Konservasi Bersenyum' }}
-            </p>
-
-        </div>
-
         <div class="row align-items-center g-5">
 
             <div class="col-lg-6">
@@ -30,10 +25,10 @@
                 @if($profile?->about_image)
                     <img
                         src="{{ asset('storage/'.$profile->about_image) }}"
-                        class="img-fluid rounded-4 shadow"
+                        class="editorial-image"
                         alt="Tentang organisasi">
                 @else
-                    <div class="bg-light rounded-4 p-5 text-center">
+                    <div class="editorial-panel text-center">
                         <i class="bi bi-people display-1"></i>
                     </div>
                 @endif
@@ -42,9 +37,11 @@
 
             <div class="col-lg-6">
 
-                <h2 class="section-title">
+                <span class="editorial-kicker">Siapa Kami</span>
+                <h2 class="editorial-heading">
                     {{ $profile->about_title ?? 'Mengenal Konservasi Bersenyum' }}
                 </h2>
+                <div class="editorial-rule"></div>
 
                 <p class="text-secondary"
                    style="line-height:1.9; white-space:pre-line">
@@ -62,7 +59,7 @@
 {{-- =========================
      VISI & MISI
      ========================= --}}
-<section class="content-section" style="background-color: #fff9e8; border-top: 1px solid #f0e6e8;">
+<section class="content-section editorial-muted">
 
     <div class="container">
 
@@ -79,10 +76,9 @@
 
             {{-- KARTU VISI (KIRI) --}}
             <div class="col-12 col-md-6">
-                <div class="h-100 p-4 p-lg-5 rounded-4 shadow-sm text-white d-flex flex-column"
-                     style="background: linear-gradient(135deg, #102f50 0%, #0a2038 100%);">
+                <div class="editorial-panel editorial-panel-dark d-flex flex-column">
 
-                    <h3 class="fw-bold mb-4 text-center" style="color: #e5b94f;">
+                    <h3 class="editorial-heading fw-bold mb-4 text-center" style="color: #e5b94f;">
                         Visi
                     </h3>
 
@@ -103,10 +99,9 @@
 
             {{-- KARTU MISI (KANAN) --}}
             <div class="col-12 col-md-6">
-                <div class="h-100 p-4 p-lg-5 rounded-4 shadow-sm text-white d-flex flex-column"
-                     style="background: linear-gradient(135deg, #102f50 0%, #0a2038 100%);">
+                <div class="editorial-panel editorial-panel-dark d-flex flex-column">
 
-                    <h3 class="fw-bold mb-4 text-center" style="color: #e5b94f;">
+                    <h3 class="editorial-heading fw-bold mb-4 text-center" style="color: #e5b94f;">
                         Misi
                     </h3>
 

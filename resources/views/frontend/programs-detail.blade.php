@@ -5,17 +5,20 @@
 
 @section('content')
 
+<section class="page-hero">
+    <div class="container page-hero-content">
+        <span class="page-hero-kicker">{{ $program->programCategory?->name ?? $program->category }}</span>
+        <h1>{{ $program->title }}</h1>
+        <p>{{ $program->excerpt }}</p>
+    </div>
+</section>
+
 <section class="content-section">
 
     <div class="container">
 
-        <a href="{{ route('frontend.programs') }}"
-           class="text-decoration-none"
-           style="color: var(--primary); text-decoration:none">
-
-            <i class="bi bi-arrow-left"></i>
-            Kembali ke Program
-
+        <a href="{{ route('frontend.programs') }}" class="editorial-link">
+            <i class="bi bi-arrow-left"></i> Kembali ke Program
         </a>
 
         <div class="row mt-4 g-5">
@@ -25,8 +28,7 @@
                 @if($program->image)
                     <img
                         src="{{ Storage::url($program->image) }}"
-                        class="img-fluid rounded-4 w-100 mb-4"
-                        style="max-height:450px;object-fit:cover"
+                        class="editorial-image mb-4"
                         alt="{{ $program->title }}">
                 @endif
 
@@ -40,17 +42,9 @@
                 </span>
                 @endif
 
-                <h1 class="section-title">
-                    {{ $program->title }}
-                </h1>
-
-                <p class="text-secondary">
-                    {{ $program->excerpt }}
-                </p>
-
                 <hr>
 
-                <div style="line-height:1.9;white-space:pre-line">
+                <div class="text-secondary" style="line-height:1.9;white-space:pre-line">
                     {{ $program->description }}
                 </div>
 
@@ -58,12 +52,11 @@
 
             <div class="col-lg-4">
 
-                <div class="p-4 rounded-4"
-                     style="background:#fff9e8">
+                <div class="editorial-panel">
 
-                    <h5 class="fw-bold">
+                    <h2 class="editorial-heading fs-4">
                         Program Lainnya
-                    </h5>
+                    </h2>
 
                     @forelse($relatedPrograms as $related)
 

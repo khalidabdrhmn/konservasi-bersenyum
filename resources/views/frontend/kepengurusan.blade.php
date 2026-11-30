@@ -5,26 +5,17 @@
 
 @section('content')
 
-<!-- PAGE HEADER -->
+<section class="page-hero">
+    <div class="container page-hero-content">
+        <span class="page-hero-kicker">Orang-orang di balik KOBE</span>
+        <h1>Kenali tim kepengurusan kami.</h1>
+        <p>Struktur kepengurusan Konservasi Bersenyum sesuai periode yang berlaku.</p>
+    </div>
+</section>
 
 <section class="content-section" id="kepengurusan">
 
     <div class="container">
-
-        <div class="row mb-5">
-
-            <div class="col-lg-8 mx-auto text-center">
-
-                <h2 class="section-title mb-3">Struktur Kepengurusan</h2>
-
-                <p class="text-muted">
-                    Berikut adalah struktur kepengurusan organisasi Konservasi Bersenyum
-                    sesuai periode yang berlaku.
-                </p>
-
-            </div>
-
-        </div>
 
         <!-- PERIODE SELECTOR -->
 
@@ -93,7 +84,7 @@
 
                     <div class="card-body text-center">
 
-                        <h5 class="card-title fw-bold">{{ $member->name }}</h5>
+                        <h5 class="card-title editorial-heading fs-5">{{ $member->name }}</h5>
 
                         <span class="badge bg-primary mb-2">{{ $member->position }}</span>
 

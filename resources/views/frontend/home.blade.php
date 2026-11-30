@@ -24,9 +24,9 @@
 
     .kobe-hero {
         position: relative;
-        min-height: 760px;
-        height: calc(100vh - 76px);
-        max-height: 900px;
+        min-height: 700px;
+        height: min(94vh, 960px);
+        max-height: 960px;
         display: flex;
         align-items: flex-end;
         overflow: hidden;
@@ -51,8 +51,13 @@
                 rgba(2, 23, 40, .78) 0%,
                 transparent 75%
             ),
-            url("{{ asset('storage/images/alun-alun.jpeg') }}")
-            center/cover no-repeat;
+            @if($profile?->hero_image && \Illuminate\Support\Facades\Storage::disk('public')->exists($profile->hero_image))
+                url("{{ asset('storage/'.$profile->hero_image) }}") center/cover no-repeat;
+            @else
+                radial-gradient(ellipse at 77% 35%, rgba(91, 145, 169, .4), transparent 30%),
+                radial-gradient(ellipse at 88% 73%, rgba(229, 185, 79, .16), transparent 19%),
+                linear-gradient(135deg, #123f61 0%, #062a45 58%, #001a2e 100%);
+            @endif
         transform: scale(1.02);
         animation: kobeHeroZoom 18s ease-in-out infinite alternate;
         will-change: transform;
@@ -209,8 +214,9 @@
 
     .section-heading {
         color: var(--kobe-blue);
+        font-family: var(--font-display);
         font-size: clamp(2rem, 3vw, 2.8rem);
-        font-weight: 800;
+        font-weight: 500;
         line-height: 1.2;
         margin-bottom: 18px;
     }
@@ -261,6 +267,15 @@
         border-radius: 4px;
     }
 
+    .about-image-fallback {
+        background: #eaf1f7;
+    }
+
+    .about-image-fallback i {
+        color: var(--kobe-blue);
+        font-size: 4rem;
+    }
+
     .about-content {
         padding-left: 35px;
     }
@@ -269,6 +284,30 @@
         color: var(--kobe-muted);
         line-height: 1.95;
         margin-bottom: 25px;
+    }
+
+    .content-section .card {
+        overflow: hidden;
+        border: 1px solid rgba(16, 47, 80, .1) !important;
+        border-radius: 0;
+        box-shadow: 0 10px 32px rgba(16, 47, 80, .045) !important;
+        transition: transform .35s cubic-bezier(.2, .65, .3, 1), box-shadow .35s ease;
+    }
+
+    .content-section .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 18px 42px rgba(16, 47, 80, .11) !important;
+    }
+
+    .content-section .card-img-top {
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .content-section .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 3.5vw, 3rem);
+        font-weight: 500;
     }
 
     .about-link {
@@ -298,15 +337,15 @@
     .program-card {
         height: 100%;
         background: white;
-        border: 1px solid #e7edf2;
-        border-radius: 5px;
+        border: 1px solid rgba(16, 47, 80, .1);
+        border-radius: 0;
         overflow: hidden;
-        transition: .35s;
+        transition: transform .35s cubic-bezier(.2, .65, .3, 1), box-shadow .35s ease;
     }
 
     .program-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 15px 35px rgba(16,47,80,.12);
+        transform: translateY(-5px);
+        box-shadow: 0 18px 42px rgba(16,47,80,.11);
     }
 
     .program-image-wrapper {
@@ -346,8 +385,9 @@
 
     .program-card h5 {
         color: var(--kobe-blue);
+        font-family: var(--font-display);
         font-size: 20px;
-        font-weight: 800;
+        font-weight: 600;
         margin-bottom: 13px;
     }
 
@@ -404,7 +444,7 @@
         display: block;
         height: 260px;
         overflow: hidden;
-        border-radius: 4px;
+        border-radius: 0;
         background: var(--kobe-blue-light);
     }
 
@@ -437,6 +477,10 @@
         opacity: 1;
     }
 
+    .gallery-item:focus-visible .gallery-overlay {
+        opacity: 1;
+    }
+
     .gallery-overlay span {
         color: white;
         font-size: 15px;
@@ -452,6 +496,11 @@
         padding: 80px 0;
         overflow: hidden;
         background: var(--kobe-blue);
+    }
+
+    .kobe-cta h2 {
+        font-family: var(--font-display);
+        font-weight: 500;
     }
 
     .kobe-cta::before {
@@ -483,10 +532,7 @@
     ========================= */
 
     @media (max-width: 991.98px) {
-        .kobe-hero {
-            min-height: 680px;
-            height: 80vh;
-        }
+        .kobe-hero { min-height: 650px; height: 88vh; }
 
         .kobe-hero-content {
             padding: 80px 0 90px;
@@ -504,8 +550,8 @@
 
     @media (max-width: 767.98px) {
         .kobe-hero {
-            min-height: 620px;
-            height: 85vh;
+            min-height: 700px;
+            height: auto;
         }
 
         .kobe-hero::before {
@@ -519,12 +565,12 @@
         }
 
         .kobe-hero-content {
-            padding: 70px 0 75px;
+            padding: 125px 0 75px;
         }
 
         .kobe-hero h1 {
-            font-size: clamp(2.7rem, 10vw, 4rem);
-            letter-spacing: -1px;
+            font-size: clamp(2.35rem, 7.3vw, 3.2rem);
+            letter-spacing: -.7px;
         }
 
         .kobe-hero p {
@@ -554,6 +600,15 @@
             height: 190px;
         }
 
+        .gallery-overlay {
+            opacity: 1;
+            padding: 12px;
+        }
+
+        .gallery-overlay span {
+            font-size: 12px;
+        }
+
         .kobe-section {
             padding: 60px 0;
         }
@@ -563,49 +618,6 @@
         }
     }
 
-    /* =========================
-       SMOOTH SCROLL REVEAL
-    ========================= */
-
-    [data-reveal] {
-        opacity: 0;
-        transform: translateY(30px);
-        transition:
-            opacity .8s ease,
-            transform .8s cubic-bezier(.2, .65, .3, 1);
-    }
-
-    [data-reveal].is-visible {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-    html {
-        scroll-behavior: smooth;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        html { scroll-behavior: auto; }
-
-        [data-reveal] {
-            opacity: 1;
-            transform: none;
-            transition: none;
-        }
-
-        .kobe-hero::before {
-            animation: none;
-        }
-
-        .program-card,
-        .program-card img,
-        .gallery-item img,
-        .gallery-overlay,
-        .btn-kobe-gold,
-        .btn-kobe-outline {
-            transition: none;
-        }
-    }
 </style>
 @endpush
 
@@ -660,16 +672,15 @@
             <div class="col-lg-6">
                 <div class="about-image-wrapper">
 
-                    @if($profile?->hero_image)
+                    @if($profile?->hero_image && \Illuminate\Support\Facades\Storage::disk('public')->exists($profile->hero_image))
                         <img
                             src="{{ asset('storage/'.$profile->hero_image) }}"
                             class="about-image"
                             alt="Konservasi Bersenyum">
                     @else
-                        <img
-                            src="{{ asset('storage/images/alun-alun.jpeg') }}"
-                            class="about-image"
-                            alt="Konservasi Bersenyum">
+                        <div class="about-image about-image-fallback d-flex align-items-center justify-content-center">
+                            <i class="bi bi-people-fill" aria-hidden="true"></i>
+                        </div>
                     @endif
 
                 </div>
@@ -1058,36 +1069,5 @@
     </div>
 </section>
 
-
-@push('scripts')
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const revealElements = document.querySelectorAll(
-            '.about-section, .program-section, .gallery-section, .kobe-cta, .content-section'
-        );
-
-        if (!('IntersectionObserver' in window)) {
-            revealElements.forEach(element => element.classList.add('is-visible'));
-            return;
-        }
-
-        revealElements.forEach(element => element.setAttribute('data-reveal', ''));
-
-        const observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.10,
-            rootMargin: '0px 0px -35px 0px'
-        });
-
-        revealElements.forEach(element => observer.observe(element));
-    });
-</script>
-@endpush
 
 @endsection

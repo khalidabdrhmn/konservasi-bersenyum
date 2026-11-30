@@ -5,22 +5,17 @@
 
 @section('content')
 
+<section class="page-hero">
+    <div class="container page-hero-content">
+        <span class="page-hero-kicker">Cerita &amp; Perjalanan</span>
+        <h1>Momen yang membentuk perjalanan kami.</h1>
+        <p>Dokumentasi kegiatan, kebersamaan, dan karya Konservasi Bersenyum.</p>
+    </div>
+</section>
+
 <section class="content-section">
 
     <div class="container">
-
-        <div class="text-center mb-5">
-
-            <h1 class="section-title">
-                Galeri Kegiatan
-            </h1>
-
-            <p class="text-secondary">
-                Dokumentasi kegiatan dan aktivitas organisasi.
-            </p>
-
-        </div>
-
         <div class="row g-4">
 
             @forelse($galleries as $gallery)
@@ -37,11 +32,11 @@
 
                         </a>
 
-                        <div class="p-3">
+                        <div class="editorial-card-body">
 
-                            <h6 class="fw-bold">
+                            <h2 class="h5 editorial-heading">
                                 {{ $gallery->title }}
-                            </h6>
+                            </h2>
 
                             <p class="small text-secondary mb-2">
                                 {{ $gallery->event_date
