@@ -1,201 +1,805 @@
+
 @extends('layouts.frontend')
 
 @section('title', 'Beranda | Konservasi Bersenyum')
 
 @push('styles')
 <style>
-    .hero-section {
-        width: 100%;
-        height : 650px;
-        min-height: 650px;
+    :root {
+        --kobe-blue: #102f50;
+        --kobe-blue-dark: #0a2038;
+        --kobe-blue-light: #eaf1f7;
+        --kobe-gold: #e5b94f;
+        --kobe-text: #263445;
+        --kobe-muted: #718096;
+    }
+
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        color: var(--kobe-text);
+    }
+
+    /* =========================
+       HERO SECTION
+    ========================= */
+
+    .kobe-hero {
         position: relative;
-        overflow: hidden;
-        padding: 100px 0;
-        background-image: url("{{ asset('storage/images/alun-alun.jpeg') }}");
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-    }
-
-    .hero-section h1 {
-        color: #801629;
-        line-height: 1.12;
-    }
-
-    .hero-section .hero-description {
-        max-width: 700px;
-        line-height: 2.65;
-    }
-
-    .hero-image {
-        width: 100%;
-        max-height: 420px;
-        object-fit: cover;
-        display: block;
-    }
-
-    .hero-image-placeholder {
-        min-height: 300px;
+        min-height: 650px;
         display: flex;
         align-items: center;
+        overflow: hidden;
+        background:
+            linear-gradient(
+                90deg,
+                rgba(7, 28, 49, .92) 0%,
+                rgba(12, 42, 69, .78) 55%,
+                rgba(12, 42, 69, .25) 100%
+            ),
+            url("{{ asset('storage/images/alun-alun.jpeg') }}")
+            center/cover no-repeat;
+    }
+
+    .kobe-hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 760px;
+        padding: 110px 0;
+        color: white;
+    }
+
+    .hero-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--kobe-gold);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 24px;
+    }
+
+    .hero-label::before {
+        content: "";
+        width: 35px;
+        height: 2px;
+        background: var(--kobe-gold);
+    }
+
+    .kobe-hero h1 {
+        color: white;
+        font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+        line-height: 1.12;
+        font-weight: 800;
+        letter-spacing: -1.5px;
+        margin-bottom: 25px;
+    }
+
+    .kobe-hero h1 span {
+        color: var(--kobe-gold);
+    }
+
+    .kobe-hero p {
+        color: rgba(255,255,255,.82);
+        font-size: 17px;
+        line-height: 1.9;
+        max-width: 650px;
+        margin-bottom: 32px;
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .btn-kobe-gold {
+        display: inline-flex;
+        align-items: center;
         justify-content: center;
-        background: rgba(255, 255, 255, .88);
-        border-radius: 24px;
-        backdrop-filter: blur(3px);
+        gap: 10px;
+        padding: 14px 27px;
+        background: var(--kobe-gold);
+        color: var(--kobe-blue-dark);
+        border-radius: 4px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: .3s;
+    }
+
+    .btn-kobe-gold:hover {
+        background: white;
+        color: var(--kobe-blue-dark);
+        transform: translateY(-3px);
+    }
+
+    .btn-kobe-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 27px;
+        border: 1px solid rgba(255,255,255,.65);
+        color: white;
+        border-radius: 4px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: .3s;
+    }
+
+    .btn-kobe-outline:hover {
+        background: white;
+        color: var(--kobe-blue);
+    }
+
+    .hero-bottom-line {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 6px;
+        background: var(--kobe-gold);
+    }
+
+    /* =========================
+       SECTION GLOBAL
+    ========================= */
+
+    .kobe-section {
+        padding: 100px 0;
+    }
+
+    .section-eyebrow {
+        color: #b68b2f;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+    }
+
+    .section-heading {
+        color: var(--kobe-blue);
+        font-size: clamp(2rem, 3vw, 2.8rem);
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 18px;
+    }
+
+    .section-description {
+        color: var(--kobe-muted);
+        line-height: 1.9;
+        max-width: 650px;
+    }
+
+    .section-heading-line {
+        width: 55px;
+        height: 4px;
+        background: var(--kobe-gold);
+        margin: 20px 0 25px;
+    }
+
+    /* =========================
+       ABOUT SECTION
+    ========================= */
+
+    .about-section {
+        background: #fff;
+    }
+
+    .about-image-wrapper {
+        position: relative;
+        padding: 0 25px 25px 0;
+    }
+
+    .about-image-wrapper::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 75%;
+        height: 75%;
+        background: var(--kobe-blue-light);
+        z-index: 0;
+    }
+
+    .about-image {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: 410px;
+        object-fit: cover;
+        border-radius: 4px;
+    }
+
+    .about-content {
+        padding-left: 35px;
+    }
+
+    .about-content p {
+        color: var(--kobe-muted);
+        line-height: 1.95;
+        margin-bottom: 25px;
+    }
+
+    .about-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--kobe-blue);
+        font-size: 14px;
+        font-weight: 800;
+        text-decoration: none;
+        border-bottom: 2px solid var(--kobe-gold);
+        padding-bottom: 8px;
+    }
+
+    .about-link:hover {
+        color: #b68b2f;
+    }
+
+    /* =========================
+       PROGRAM SECTION
+    ========================= */
+
+    .program-section {
+        background: #f4f7fa;
+    }
+
+    .program-card {
+        height: 100%;
+        background: white;
+        border: 1px solid #e7edf2;
+        border-radius: 5px;
+        overflow: hidden;
+        transition: .35s;
+    }
+
+    .program-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(16,47,80,.12);
+    }
+
+    .program-image-wrapper {
+        position: relative;
+        overflow: hidden;
+        height: 235px;
+        background: var(--kobe-blue-light);
+    }
+
+    .program-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: .5s;
+    }
+
+    .program-card:hover img {
+        transform: scale(1.06);
+    }
+
+    .program-card-content {
+        padding: 27px;
+    }
+
+    .program-category {
+        display: inline-block;
+        color: #a57a20;
+        background: #fbf5e7;
+        padding: 6px 12px;
+        border-radius: 3px;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: .7px;
+        margin-bottom: 15px;
+    }
+
+    .program-card h5 {
+        color: var(--kobe-blue);
+        font-size: 20px;
+        font-weight: 800;
+        margin-bottom: 13px;
+    }
+
+    .program-card p {
+        color: var(--kobe-muted);
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 20px;
+    }
+
+    .program-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--kobe-blue);
+        font-size: 13px;
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    .program-link:hover {
+        color: #b68b2f;
+    }
+
+    .btn-kobe-blue {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 25px;
+        color: white;
+        background: var(--kobe-blue);
+        border-radius: 4px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        transition: .3s;
+    }
+
+    .btn-kobe-blue:hover {
+        background: var(--kobe-gold);
+        color: var(--kobe-blue-dark);
+    }
+
+    /* =========================
+       GALLERY SECTION
+    ========================= */
+
+    .gallery-section {
+        background: white;
+    }
+
+    .gallery-item {
+        position: relative;
+        display: block;
+        height: 260px;
+        overflow: hidden;
+        border-radius: 4px;
+        background: var(--kobe-blue-light);
+    }
+
+    .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: .5s;
+    }
+
+    .gallery-item:hover img {
+        transform: scale(1.08);
+    }
+
+    .gallery-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: end;
+        padding: 20px;
+        background: linear-gradient(
+            transparent 30%,
+            rgba(7,28,49,.82)
+        );
+        opacity: 0;
+        transition: .3s;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+        opacity: 1;
+    }
+
+    .gallery-overlay span {
+        color: white;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    /* =========================
+       CTA SECTION
+    ========================= */
+
+    .kobe-cta {
+        position: relative;
+        padding: 80px 0;
+        overflow: hidden;
+        background: var(--kobe-blue);
+    }
+
+    .kobe-cta::before {
+        content: "";
+        position: absolute;
+        top: -100px;
+        right: -80px;
+        width: 350px;
+        height: 350px;
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 50%;
+    }
+
+    .kobe-cta h2 {
+        color: white;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .kobe-cta p {
+        color: rgba(255,255,255,.75);
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media (max-width: 991.98px) {
+        .kobe-hero {
+            min-height: 580px;
+        }
+
+        .about-content {
+            padding-left: 0;
+            margin-top: 35px;
+        }
+
+        .kobe-section {
+            padding: 75px 0;
+        }
     }
 
     @media (max-width: 767.98px) {
-        .hero-section {
-            padding: 70px 0;
-            background-position: center;
+        .kobe-hero {
+            min-height: 570px;
+            background-position: 60% center;
         }
 
-        .hero-section .row {
-            row-gap: 28px !important;
+        .kobe-hero-content {
+            padding: 85px 0;
         }
 
-        .hero-section h1 {
-            font-size: clamp(2rem, 8vw, 2.7rem);
+        .kobe-hero h1 {
+            font-size: 2.65rem;
         }
 
-        .hero-image {
-            max-height: 280px;
+        .kobe-hero p {
+            font-size: 15px;
         }
 
-        .hero-image-placeholder {
-            min-height: 210px;
+        .hero-actions {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .about-image {
+            height: 290px;
+        }
+
+        .program-image-wrapper {
+            height: 210px;
+        }
+
+        .gallery-item {
+            height: 190px;
+        }
+
+        .kobe-section {
+            padding: 60px 0;
+        }
+
+        .kobe-cta {
+            padding: 60px 0;
         }
     }
 </style>
 @endpush
 
+
 @section('content')
 
-<section class="hero-section">
+{{-- =========================
+     HERO SECTION
+========================= --}}
+
+<section class="kobe-hero">
+    <div class="container">
+        <div class="kobe-hero-content">
+
+            <div class="hero-label">
+                Konservasi Bersenyum
+            </div>
+
+            <h1>
+                {{ $profile->hero_title ?? 'Bersama Bergerak, Membangun Asa' }}
+            </h1>
+
+            <p>
+                {{ $profile->hero_description ?? 'Bersama membangun ruang untuk bertumbuh, berkarya, dan memberikan kontribusi nyata bagi masyarakat.' }}
+            </p>
+
+            <div class="hero-actions">
+                <a href="{{ route('frontend.about') }}" class="btn-kobe-gold">
+                    Mengenal KOBE
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+                <a href="{{ route('frontend.programs') }}" class="btn-kobe-outline">
+                    Jelajahi Program
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="hero-bottom-line"></div>
+</section>
+
+
+{{-- =========================
+     ABOUT SECTION
+========================= --}}
+
+<section class="kobe-section about-section">
     <div class="container">
         <div class="row align-items-center g-5">
 
             <div class="col-lg-6">
-                <span class="badge text-bg-warning mb-3">
-                    {{ $profile->tagline ?? 'Bersama Untuk Lingkungan' }}
-                </span>
+                <div class="about-image-wrapper">
 
-                <h1 class="display-5 fw-bold">
-                    {{ $profile->hero_title ?? 'Bersama Menjaga Lingkungan' }}
-                </h1>
+                    @if($profile?->hero_image)
+                        <img
+                            src="{{ asset('storage/'.$profile->hero_image) }}"
+                            class="about-image"
+                            alt="Konservasi Bersenyum">
+                    @else
+                        <img
+                            src="{{ asset('storage/images/alun-alun.jpeg') }}"
+                            class="about-image"
+                            alt="Konservasi Bersenyum">
+                    @endif
 
-                <p class="text-secondary mt-3 hero-description">
-                    {{ $profile->hero_description ?? 'Mari bersama membangun lingkungan yang lebih baik.' }}
-                </p>
+                </div>
             </div>
 
             <div class="col-lg-6">
-                @if($profile?->hero_image)
-                    <img
-                        src="{{ asset('storage/'.$profile->hero_image) }}"
-                        class="hero-image img-fluid rounded-4 shadow"
-                        alt="Konservasi Bersenyum UNNES">
-                @endif
+                <div class="about-content">
+
+                    <div class="section-eyebrow">
+                        Tentang Kami
+                    </div>
+
+                    <h2 class="section-heading">
+                        Ruang Bertumbuh,
+                        Bergerak, dan Berdampak
+                    </h2>
+
+                    <div class="section-heading-line"></div>
+
+                    <p>
+                        {{ $profile->hero_description ?? 'Konservasi Bersenyum merupakan ruang bagi mahasiswa asal Temanggung untuk saling terhubung, berkembang, dan berkontribusi melalui berbagai kegiatan yang bermanfaat bagi masyarakat.' }}
+                    </p>
+
+                    <a href="{{ route('frontend.about') }}" class="about-link">
+                        Selengkapnya Tentang Kami
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
             </div>
 
         </div>
     </div>
 </section>
 
+
 {{-- =========================
-     PROGRAM KAMI
-     ========================= --}}
-<section class="content-section">
+     PROGRAM SECTION
+========================= --}}
+
+<section class="kobe-section program-section">
     <div class="container">
 
-        <div class="text-center mb-5">
-            <h2 class="section-title">Program</h2>
-            <p class="text-secondary">
-                Berbagai program unggulan dari kami.
-            </p>
+        <div class="row align-items-end mb-5">
+            <div class="col-lg-8">
+
+                <div class="section-eyebrow">
+                    Apa yang Kami Kerjakan
+                </div>
+
+                <h2 class="section-heading">
+                    Program Unggulan
+                </h2>
+
+                <p class="section-description">
+                    Berbagai program dan kegiatan yang menjadi ruang
+                    untuk berkolaborasi, mengembangkan potensi,
+                    serta memberikan dampak positif.
+                </p>
+
+            </div>
+
+            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                <a href="{{ route('frontend.programs') }}" class="btn-kobe-blue">
+                    Semua Program
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
         </div>
 
-        <div class="row g-4">
-            @forelse($programs as $program)
-                <div class="col-md-4">
-                    <div class="program-card">
-                        @if($program->image)
-                            <img
-                                src="{{ asset('storage/'.$program->image) }}"
-                                alt="{{ $program->title }}">
-                        @endif
 
-                        <div class="p-4">
-                            <span class="badge text-bg-warning mb-2">
+        <div class="row g-4">
+
+            @forelse($programs as $program)
+
+                <div class="col-md-6 col-lg-4">
+                    <article class="program-card">
+
+                        <div class="program-image-wrapper">
+
+                            @if($program->image)
+                                <img
+                                    src="{{ asset('storage/'.$program->image) }}"
+                                    alt="{{ $program->title }}">
+                            @else
+                                <div class="h-100 d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-image fs-1 text-secondary"></i>
+                                </div>
+                            @endif
+
+                        </div>
+
+                        <div class="program-card-content">
+
+                            <span class="program-category">
                                 {{ $program->category }}
                             </span>
 
-                            <h5 class="fw-bold">
+                            <h5>
                                 {{ $program->title }}
                             </h5>
 
-                            <p class="text-secondary">
+                            <p>
                                 {{ $program->excerpt }}
                             </p>
 
-                            <a href="{{ route('frontend.programs.show', $program->slug) }}"
-                               class="btn btn-primary-custom btn-sm">
-                                Selengkapnya
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            @empty
-                <div class="col-12 text-center">
-                    Belum ada program yang dipublikasikan.
-                </div>
-            @endforelse
-        </div>
+                            <a
+                                href="{{ route('frontend.programs.show', $program->slug) }}"
+                                class="program-link">
 
-        <div class="text-center mt-4">
-            <a href="{{ route('frontend.programs') }}" class="btn btn-primary-custom">
-                Lihat Semua Program
-            </a>
+                                Selengkapnya
+                                <i class="bi bi-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+                    </article>
+                </div>
+
+            @empty
+
+                <div class="col-12 text-center py-5">
+                    <p class="text-secondary mb-0">
+                        Belum ada program yang dipublikasikan.
+                    </p>
+                </div>
+
+            @endforelse
+
         </div>
 
     </div>
 </section>
 
+
 {{-- =========================
-     DOKUMENTASI KEGIATAN
-     ========================= --}}
-<section class="content-section" style="background:#fff9e8">
+     GALLERY SECTION
+========================= --}}
+
+<section class="kobe-section gallery-section">
     <div class="container">
 
         <div class="text-center mb-5">
-            <h2 class="section-title">Dokumentasi Kegiatan</h2>
-            <p class="text-secondary">
-                Kegiatan dan perjalanan Konservasi Bersenyum.
+
+            <div class="section-eyebrow">
+                Cerita dan Perjalanan
+            </div>
+
+            <h2 class="section-heading">
+                Dokumentasi Kegiatan
+            </h2>
+
+            <p class="section-description mx-auto">
+                Mengabadikan setiap proses, kebersamaan,
+                dan perjalanan Konservasi Bersenyum.
             </p>
+
         </div>
+
 
         <div class="row g-3">
+
             @forelse($galleries as $gallery)
+
                 <div class="col-6 col-md-4">
-                    <a href="{{ route('frontend.galleries.show', $gallery->slug) }}">
+
+                    <a
+                        href="{{ route('frontend.galleries.show', $gallery->slug) }}"
+                        class="gallery-item">
+
                         <img
                             src="{{ asset('storage/'.$gallery->image) }}"
-                            class="img-fluid rounded-3 w-100"
-                            style="height:220px;object-fit:cover"
                             alt="{{ $gallery->title }}">
+
+                        <div class="gallery-overlay">
+                            <span>
+                                {{ $gallery->title }}
+                            </span>
+                        </div>
+
                     </a>
+
                 </div>
+
             @empty
-                <div class="col-12 text-center">
-                    Belum ada dokumentasi.
+
+                <div class="col-12 text-center py-5">
+                    <p class="text-secondary mb-0">
+                        Belum ada dokumentasi kegiatan.
+                    </p>
                 </div>
+
             @endforelse
+
         </div>
 
-        <div class="text-center mt-4">
-            <a href="{{ route('frontend.galleries') }}" class="btn btn-primary-custom">
-                Lihat Galeri
+
+        <div class="text-center mt-5">
+
+            <a href="{{ route('frontend.galleries') }}" class="btn-kobe-blue">
+                Lihat Semua Dokumentasi
+                <i class="bi bi-arrow-right"></i>
             </a>
+
+        </div>
+
+    </div>
+</section>
+
+
+{{-- =========================
+     CALL TO ACTION
+========================= --}}
+
+<section class="kobe-cta">
+    <div class="container position-relative">
+
+        <div class="row align-items-center g-4">
+
+            <div class="col-lg-8">
+
+                <h2>
+                    Mari Bergerak Bersama KOBE
+                </h2>
+
+                <p>
+                    Setiap langkah memiliki arti ketika dilakukan bersama.
+                    Mari menjadi bagian dari perjalanan dan kontribusi
+                    Konservasi Bersenyum.
+                </p>
+
+            </div>
+
+            <div class="col-lg-4 text-lg-end">
+
+                <a href="{{ route('frontend.contact') }}" class="btn-kobe-gold">
+                    Hubungi Kami
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
         </div>
 
     </div>
