@@ -272,9 +272,9 @@
 
             </div>
 
-            <form id="memberForm" class="member-modal-form" enctype="multipart/form-data">
+            <div class="modal-body">
 
-                <div class="modal-body">
+                    <form id="memberForm" class="member-modal-form" enctype="multipart/form-data">
 
                     <input type="hidden" id="memberId">
 
@@ -461,6 +461,9 @@
 
                     </div>
 
+                
+                    </form>
+
                 </div>
 
                 <!-- MODAL FOOTER -->
@@ -479,7 +482,7 @@
                     <button
                         type="submit"
                         class="btn btn-maroon"
-                        id="saveMemberBtn">
+                        id="saveMemberBtn" form="memberForm">
 
                         <i class="bi bi-save me-1"></i>
                         Simpan Anggota

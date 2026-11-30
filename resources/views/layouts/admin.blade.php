@@ -451,6 +451,45 @@
         }
 
 
+        /* Perbaikan scroll modal untuk form panjang */
+        .modal-dialog.modal-dialog-scrollable {
+            height: calc(100% - 3.5rem);
+            max-height: calc(100% - 3.5rem);
+        }
+
+        .modal-dialog-scrollable .modal-content {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            max-height: 100%;
+            overflow: hidden;
+        }
+
+        .modal-dialog-scrollable .modal-header,
+        .modal-dialog-scrollable .modal-footer {
+            flex: 0 0 auto;
+        }
+
+        .modal-dialog-scrollable .modal-body {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        #memberModal .modal-content,
+        #postModal .modal-content {
+            border: 0;
+            border-radius: 14px;
+        }
+
+        #memberModal .modal-footer,
+        #postModal .modal-footer {
+            background: #fff;
+            border-top: 1px solid #eee;
+        }
+
         /* =====================================
            9. DESKTOP RESPONSIVE
         ===================================== */
@@ -587,6 +626,7 @@
             }
 
             .modal-dialog-scrollable {
+                height: calc(100% - 1rem);
                 max-height: calc(100% - 1rem);
             }
 

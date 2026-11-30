@@ -269,9 +269,9 @@
 
             </div>
 
-            <form id="postForm" class="post-modal-form" enctype="multipart/form-data">
+            <div class="modal-body">
 
-                <div class="modal-body">
+                    <form id="postForm" class="post-modal-form" enctype="multipart/form-data">
 
                     <input type="hidden" id="postId">
 
@@ -386,6 +386,9 @@
 
                     </div>
 
+                
+                    </form>
+
                 </div>
 
                 <div class="modal-footer">
@@ -402,7 +405,7 @@
                     <button
                         type="submit"
                         class="btn btn-maroon"
-                        id="savePostBtn">
+                        id="savePostBtn" form="postForm">
 
                         <i class="bi bi-save me-1"></i>
                         Simpan Berita
