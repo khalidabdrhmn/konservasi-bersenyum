@@ -19,44 +19,80 @@
     }
 
     /* =========================
-       HERO SECTION
+       HERO SECTION - UNIVET INSPIRED
     ========================= */
 
     .kobe-hero {
         position: relative;
-        min-height: 650px;
+        min-height: 760px;
+        height: calc(100vh - 76px);
+        max-height: 900px;
         display: flex;
-        align-items: center;
+        align-items: flex-end;
         overflow: hidden;
+        isolation: isolate;
+        background: #062a45;
+    }
+
+    .kobe-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -2;
         background:
             linear-gradient(
                 90deg,
-                rgba(7, 28, 49, .92) 0%,
-                rgba(12, 42, 69, .78) 55%,
-                rgba(12, 42, 69, .25) 100%
+                rgba(2, 23, 40, .78) 0%,
+                rgba(2, 23, 40, .42) 55%,
+                rgba(2, 23, 40, .22) 100%
+            ),
+            linear-gradient(
+                0deg,
+                rgba(2, 23, 40, .78) 0%,
+                transparent 75%
             ),
             url("{{ asset('storage/images/alun-alun.jpeg') }}")
             center/cover no-repeat;
+        transform: scale(1.02);
+        animation: kobeHeroZoom 18s ease-in-out infinite alternate;
+        will-change: transform;
+    }
+
+    .kobe-hero::after {
+        content: "KOBE";
+        position: absolute;
+        z-index: -1;
+        top: 7%;
+        left: 50%;
+        transform: translateX(-50%);
+        color: rgba(255, 255, 255, .13);
+        font-size: clamp(9rem, 25vw, 25rem);
+        font-weight: 900;
+        letter-spacing: -12px;
+        line-height: 1;
+        white-space: nowrap;
+        pointer-events: none;
     }
 
     .kobe-hero-content {
         position: relative;
         z-index: 2;
-        max-width: 760px;
-        padding: 110px 0;
+        max-width: 850px;
+        padding: 100px 0 115px;
         color: white;
+        animation: kobeHeroContentIn 1s cubic-bezier(.2, .65, .3, 1) both;
     }
 
     .hero-label {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
+        gap: 12px;
         color: var(--kobe-gold);
         font-size: 13px;
         font-weight: 700;
-        letter-spacing: 2px;
+        letter-spacing: 2.5px;
         text-transform: uppercase;
-        margin-bottom: 24px;
+        margin-bottom: 22px;
     }
 
     .hero-label::before {
@@ -68,11 +104,12 @@
 
     .kobe-hero h1 {
         color: white;
-        font-size: clamp(2.8rem, 5.5vw, 4.8rem);
-        line-height: 1.12;
+        font-size: clamp(3rem, 6vw, 5.5rem);
+        line-height: 1.08;
         font-weight: 800;
-        letter-spacing: -1.5px;
+        letter-spacing: -2px;
         margin-bottom: 25px;
+        max-width: 850px;
     }
 
     .kobe-hero h1 span {
@@ -80,10 +117,10 @@
     }
 
     .kobe-hero p {
-        color: rgba(255,255,255,.82);
-        font-size: 17px;
+        color: rgba(255, 255, 255, .85);
+        font-size: 16px;
         line-height: 1.9;
-        max-width: 650px;
+        max-width: 620px;
         margin-bottom: 32px;
     }
 
@@ -93,53 +130,64 @@
         gap: 14px;
     }
 
-    .btn-kobe-gold {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        padding: 14px 27px;
-        background: var(--kobe-gold);
-        color: var(--kobe-blue-dark);
-        border-radius: 4px;
-        font-size: 14px;
-        font-weight: 700;
-        text-decoration: none;
-        transition: .3s;
-    }
-
-    .btn-kobe-gold:hover {
-        background: white;
-        color: var(--kobe-blue-dark);
-        transform: translateY(-3px);
-    }
-
+    .btn-kobe-gold,
     .btn-kobe-outline {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 14px 27px;
-        border: 1px solid rgba(255,255,255,.65);
-        color: white;
-        border-radius: 4px;
-        font-size: 14px;
+        gap: 12px;
+        padding: 15px 27px;
+        border-radius: 50px;
+        font-size: 13px;
         font-weight: 700;
         text-decoration: none;
-        transition: .3s;
+        transition: all .35s ease;
+    }
+
+    .btn-kobe-gold {
+        background: var(--kobe-gold);
+        color: var(--kobe-blue-dark);
+        border: 1px solid var(--kobe-gold);
+    }
+
+    .btn-kobe-gold:hover {
+        background: white;
+        border-color: white;
+        color: var(--kobe-blue-dark);
+        transform: translateY(-4px);
+    }
+
+    .btn-kobe-outline {
+        border: 1px solid rgba(255, 255, 255, .65);
+        color: white;
+        background: rgba(255, 255, 255, .04);
     }
 
     .btn-kobe-outline:hover {
         background: white;
+        border-color: white;
         color: var(--kobe-blue);
+        transform: translateY(-4px);
     }
 
     .hero-bottom-line {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 6px;
-        background: var(--kobe-gold);
+        display: none;
+    }
+
+    @keyframes kobeHeroZoom {
+        from { transform: scale(1.02); }
+        to { transform: scale(1.09); }
+    }
+
+    @keyframes kobeHeroContentIn {
+        from {
+            opacity: 0;
+            transform: translateY(35px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
     }
 
     /* =========================
@@ -436,7 +484,12 @@
 
     @media (max-width: 991.98px) {
         .kobe-hero {
-            min-height: 580px;
+            min-height: 680px;
+            height: 80vh;
+        }
+
+        .kobe-hero-content {
+            padding: 80px 0 90px;
         }
 
         .about-content {
@@ -451,25 +504,42 @@
 
     @media (max-width: 767.98px) {
         .kobe-hero {
-            min-height: 570px;
+            min-height: 620px;
+            height: 85vh;
+        }
+
+        .kobe-hero::before {
             background-position: 60% center;
         }
 
+        .kobe-hero::after {
+            top: 15%;
+            font-size: 30vw;
+            letter-spacing: -5px;
+        }
+
         .kobe-hero-content {
-            padding: 85px 0;
+            padding: 70px 0 75px;
         }
 
         .kobe-hero h1 {
-            font-size: 2.65rem;
+            font-size: clamp(2.7rem, 10vw, 4rem);
+            letter-spacing: -1px;
         }
 
         .kobe-hero p {
-            font-size: 15px;
+            font-size: 14px;
         }
 
         .hero-actions {
-            flex-direction: column;
-            align-items: flex-start;
+            flex-direction: row;
+            gap: 10px;
+        }
+
+        .btn-kobe-gold,
+        .btn-kobe-outline {
+            padding: 13px 19px;
+            font-size: 12px;
         }
 
         .about-image {
@@ -490,6 +560,50 @@
 
         .kobe-cta {
             padding: 60px 0;
+        }
+    }
+
+    /* =========================
+       SMOOTH SCROLL REVEAL
+    ========================= */
+
+    [data-reveal] {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+            opacity .8s ease,
+            transform .8s cubic-bezier(.2, .65, .3, 1);
+    }
+
+    [data-reveal].is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+
+        [data-reveal] {
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
+
+        .kobe-hero::before {
+            animation: none;
+        }
+
+        .program-card,
+        .program-card img,
+        .gallery-item img,
+        .gallery-overlay,
+        .btn-kobe-gold,
+        .btn-kobe-outline {
+            transition: none;
         }
     }
 </style>
@@ -521,18 +635,17 @@
             <div class="hero-actions">
                 <a href="{{ route('frontend.about') }}" class="btn-kobe-gold">
                     Mengenal KOBE
-                    <i class="bi bi-arrow-right"></i>
+                    <i class="bi bi-arrow-up-right"></i>
                 </a>
 
                 <a href="{{ route('frontend.programs') }}" class="btn-kobe-outline">
                     Jelajahi Program
+                    <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
 
         </div>
     </div>
-
-    <div class="hero-bottom-line"></div>
 </section>
 
 
@@ -944,5 +1057,37 @@
 
     </div>
 </section>
+
+
+@push('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const revealElements = document.querySelectorAll(
+            '.about-section, .program-section, .gallery-section, .kobe-cta, .content-section'
+        );
+
+        if (!('IntersectionObserver' in window)) {
+            revealElements.forEach(element => element.classList.add('is-visible'));
+            return;
+        }
+
+        revealElements.forEach(element => element.setAttribute('data-reveal', ''));
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.10,
+            rootMargin: '0px 0px -35px 0px'
+        });
+
+        revealElements.forEach(element => observer.observe(element));
+    });
+</script>
+@endpush
 
 @endsection
