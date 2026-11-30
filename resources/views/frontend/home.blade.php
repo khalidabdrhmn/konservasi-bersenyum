@@ -15,7 +15,6 @@
     }
 
     body {
-        font-family: 'Segoe UI', Arial, sans-serif;
         color: var(--kobe-text);
     }
 
@@ -766,6 +765,147 @@
 
     </div>
 </section>
+
+
+{{-- =========================
+     KEPENGURUSAN
+========================= --}}
+
+@if(isset($members) && $members->count() > 0)
+<section class="content-section" style="background: var(--kobe-blue-light);">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="section-title mb-3">Kepengurusan</h2>
+                <p class="text-muted">
+                    Struktur kepengurusan periode {{ $activePeriod?->name ?? 'aktif' }}.
+                </p>
+            </div>
+        </div>
+        <div class="row g-4">
+            @foreach($members as $member)
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm text-center">
+                    @if($member->photo)
+                    <img src="{{ Storage::url($member->photo) }}" class="card-img-top" alt="{{ $member->name }}" style="height:200px;object-fit:cover;">
+                    @else
+                    <div class="bg-light d-flex align-items-center justify-content-center" style="height:200px;">
+                        <i class="bi bi-person fs-1 text-muted"></i>
+                    </div>
+                    @endif
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-1">{{ $member->name }}</h6>
+                        <span class="badge bg-primary mb-2">{{ $member->position }}</span>
+                        @if($member->division)
+                        <p class="text-muted small mb-0">{{ $member->division->name }}</p>
+                        @endif
+                    </div>
+                </div>
+            </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
+
+{{-- =========================
+     AGENDA
+========================= --}}
+
+@if(isset($agenda) && $agenda->count() > 0)
+<section class="content-section">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="section-title mb-3">Agenda</h2>
+                <p class="text-muted">Kegiatan mendatang.</p>
+            </div>
+        </div>
+        <div class="row g-3">
+            @foreach($agenda as $item)
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <h6 class="fw-bold">{{ $item->title }}</h6>
+                        <p class="text-muted small mb-2">{{ $item->published_at?->format('d M Y') }}</p>
+                        <p class="text-muted small">{{ Str::limit($item->excerpt ?? $item->content, 100) }}</p>
+                        <a href="{{ route('frontend.posts.show', $item->slug) }}" class="btn btn-primary-custom btn-sm">Detail</a>
+                    </div>
+                </div>
+            </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
+
+{{-- =========================
+     PENGUMUMAN
+========================= --}}
+
+@if(isset($pengumuman) && $pengumuman->count() > 0)
+<section class="content-section" style="background: var(--kobe-blue-light);">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="section-title mb-3">Pengumuman</h2>
+                <p class="text-muted">Informasi penting untuk publik.</p>
+            </div>
+        </div>
+        <div class="row g-3">
+            @foreach($pengumuman as $item)
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <h6 class="fw-bold">{{ $item->title }}</h6>
+                        <p class="text-muted small mb-2">{{ $item->published_at?->format('d M Y') }}</p>
+                        <p class="text-muted small">{{ Str::limit($item->excerpt ?? $item->content, 100) }}</p>
+                        <a href="{{ route('frontend.posts.show', $item->slug) }}" class="btn btn-primary-custom btn-sm">Baca</a>
+                    </div>
+                </div>
+            </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
+
+{{-- =========================
+     BERITA TERBARU
+========================= --}}
+
+@if(isset($posts) && $posts->count() > 0)
+<section class="content-section">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="section-title mb-3">Berita & Artikel</h2>
+                <p class="text-muted">Kabar dan cerita terbaru dari KOBE.</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            @foreach($posts as $post)
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    @if($post->image)
+                    <img src="{{ Storage::url($post->image) }}" class="card-img-top" alt="{{ $post->title }}" style="height:200px;object-fit:cover;">
+                    @endif
+                    <div class="card-body">
+                        <h6 class="fw-bold">{{ $post->title }}</h6>
+                        <p class="text-muted small mb-2">{{ $post->published_at?->format('d M Y') }}</p>
+                        <p class="text-muted small">{{ Str::limit($post->excerpt ?? $post->content, 100) }}</p>
+                        <a href="{{ route('frontend.posts.show', $post->slug) }}" class="btn btn-primary-custom btn-sm">Baca</a>
+                    </div>
+                </div>
+            </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
 
 
 {{-- =========================

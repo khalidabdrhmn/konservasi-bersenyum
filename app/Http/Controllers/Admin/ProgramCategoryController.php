@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ProgramCategory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use App\Support\ActivityLogger;
 
 class ProgramCategoryController extends Controller
 {
@@ -24,6 +25,7 @@ class ProgramCategoryController extends Controller
         ]);
         $validated['slug'] = $this->uniqueSlug($validated['name']);
         ProgramCategory::create($validated);
+        ActivityLogger::log('program-categories.create', null, ['name' => $validated['name']]);
         return back()->with('success', 'Kategori program berhasil ditambahkan.');
     }
 
@@ -38,6 +40,7 @@ class ProgramCategoryController extends Controller
             ? $programCategory->slug
             : $this->uniqueSlug($validated['name'], $programCategory->id);
         $programCategory->update($validated);
+        ActivityLogger::log('program-categories.update', $programCategory, ['name' => $programCategory->name]);
         return back()->with('success', 'Kategori program berhasil diperbarui.');
     }
 
@@ -46,6 +49,7 @@ class ProgramCategoryController extends Controller
         if ($programCategory->programs()->exists()) {
             return back()->with('error', 'Kategori masih digunakan oleh program.');
         }
+        ActivityLogger::log('program-categories.destroy', $programCategory, ['name' => $programCategory->name]);
         $programCategory->delete();
         return back()->with('success', 'Kategori program berhasil dihapus.');
     }

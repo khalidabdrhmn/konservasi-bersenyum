@@ -8,6 +8,7 @@ use App\Models\ManagementPeriod;
 use App\Models\Position;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use App\Support\ActivityLogger;
 
 class PositionController extends Controller
 {
@@ -41,6 +42,7 @@ class PositionController extends Controller
             abort_if($parent->management_period_id !== (int) $validated['management_period_id'], 422, 'Jabatan induk tidak berada pada periode yang sama.');
         }
         Position::create($validated);
+        ActivityLogger::log('positions.create', null, ['name' => $validated['name']]);
         return back()->with('success', 'Jabatan berhasil ditambahkan.');
     }
 
@@ -59,6 +61,7 @@ class PositionController extends Controller
             ? $position->slug
             : $this->uniqueSlug($validated['name'], $validated['management_period_id'], $position->id);
         $position->update($validated);
+        ActivityLogger::log('positions.update', $position, ['name' => $position->name]);
         return back()->with('success', 'Jabatan berhasil diperbarui.');
     }
 
@@ -67,6 +70,7 @@ class PositionController extends Controller
         if ($position->assignments()->exists()) {
             return back()->with('error', 'Jabatan masih memiliki penugasan anggota.');
         }
+        ActivityLogger::log('positions.destroy', $position, ['name' => $position->name]);
         $position->delete();
         return back()->with('success', 'Jabatan berhasil dihapus.');
     }

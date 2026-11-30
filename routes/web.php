@@ -80,7 +80,7 @@ Route::get('/admin/login', [
 Route::post('/admin/login', [
     AuthController::class,
     'login'
-])->name('login.process');
+])->middleware('throttle:5,1')->name('login.process');
 
 
 // ===================================
@@ -93,14 +93,14 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/dashboard', [
         DashboardController::class,
         'index'
-    ])->name('dashboard');
+    ])->middleware('permission:dashboard.view')->name('dashboard');
 
 
     // Statistik dashboard AJAX
     Route::get('/dashboard/statistics', [
         DashboardController::class,
         'statistics'
-    ])->name('dashboard.statistics');
+    ])->middleware('permission:dashboard.view')->name('dashboard.statistics');
 
 
     // Logout
@@ -111,27 +111,33 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     // Halaman Program
     Route::get('/programs', [ProgramController::class, 'index'])
+         ->middleware('permission:programs.view')
          ->name('programs.index');
-            
+
     // Mengambil data program AJAX
     Route::get('/programs/data', [ProgramController::class, 'data'])
+        ->middleware('permission:programs.view')
         ->name('programs.data');
 
     // Tambah Program
     Route::post('/programs', [ProgramController::class, 'store'])
+        ->middleware('permission:programs.create')
         ->name('programs.store');
 
     // Mengambil data untuk edit
     Route::get('/programs/{program}/edit', [ProgramController::class, 'edit'])
+        ->middleware('permission:programs.update')
         ->name('programs.edit');
 
     // Update Program
     Route::put('/programs/{program}', [ProgramController::class, 'update'])
+        ->middleware('permission:programs.update')
         ->name('programs.update');
 
     // Hapus Program
      Route::delete('/programs/{program}', [ProgramController::class, 'destroy'])
-       ->name('programs.destroy');     
+       ->middleware('permission:programs.delete')
+       ->name('programs.destroy');
 });
 
 // ===================================
@@ -142,26 +148,32 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     // Halaman Galeri
     Route::get('/galleries', [GalleryController::class, 'index'])
+         ->middleware('permission:galleries.view')
          ->name('galleries.index');
 
     // Mengambil data galeri AJAX
     Route::get('/galleries/data', [GalleryController::class, 'data'])
+        ->middleware('permission:galleries.view')
         ->name('galleries.data');
 
     // Tambah Galeri
     Route::post('/galleries', [GalleryController::class, 'store'])
+        ->middleware('permission:galleries.create')
         ->name('galleries.store');
 
     // Mengambil data untuk edit
     Route::get('/galleries/{gallery}/edit', [GalleryController::class, 'edit'])
+        ->middleware('permission:galleries.update')
         ->name('galleries.edit');
 
     // Update Galeri
     Route::put('/galleries/{gallery}', [GalleryController::class, 'update'])
+        ->middleware('permission:galleries.update')
         ->name('galleries.update');
 
     // Hapus Galeri
     Route::delete('/galleries/{gallery}', [GalleryController::class, 'destroy'])
+        ->middleware('permission:galleries.delete')
         ->name('galleries.destroy');
 
     // ===================================
@@ -169,21 +181,27 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     // ===================================
 
     Route::get('/management-periods', [ManagementPeriodController::class, 'index'])
+        ->middleware('permission:periods.view')
         ->name('management-periods.index');
 
     Route::get('/management-periods/data', [ManagementPeriodController::class, 'data'])
+        ->middleware('permission:periods.view')
         ->name('management-periods.data');
 
     Route::post('/management-periods', [ManagementPeriodController::class, 'store'])
+        ->middleware('permission:periods.create')
         ->name('management-periods.store');
 
     Route::get('/management-periods/{managementPeriod}/edit', [ManagementPeriodController::class, 'edit'])
+        ->middleware('permission:periods.update')
         ->name('management-periods.edit');
 
     Route::put('/management-periods/{managementPeriod}', [ManagementPeriodController::class, 'update'])
+        ->middleware('permission:periods.update')
         ->name('management-periods.update');
 
     Route::delete('/management-periods/{managementPeriod}', [ManagementPeriodController::class, 'destroy'])
+        ->middleware('permission:periods.archive')
         ->name('management-periods.destroy');
 
     // ===================================
@@ -191,21 +209,27 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     // ===================================
 
     Route::get('/divisions', [DivisionController::class, 'index'])
+        ->middleware('permission:divisions.view')
         ->name('divisions.index');
 
     Route::get('/divisions/data', [DivisionController::class, 'data'])
+        ->middleware('permission:divisions.view')
         ->name('divisions.data');
 
     Route::post('/divisions', [DivisionController::class, 'store'])
+        ->middleware('permission:divisions.create')
         ->name('divisions.store');
 
     Route::get('/divisions/{division}/edit', [DivisionController::class, 'edit'])
+        ->middleware('permission:divisions.update')
         ->name('divisions.edit');
 
     Route::put('/divisions/{division}', [DivisionController::class, 'update'])
+        ->middleware('permission:divisions.update')
         ->name('divisions.update');
 
     Route::delete('/divisions/{division}', [DivisionController::class, 'destroy'])
+        ->middleware('permission:divisions.delete')
         ->name('divisions.destroy');
 
     // ===================================
@@ -213,21 +237,27 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     // ===================================
 
     Route::get('/members', [MemberController::class, 'index'])
+        ->middleware('permission:members.view')
         ->name('members.index');
 
     Route::get('/members/data', [MemberController::class, 'data'])
+        ->middleware('permission:members.view')
         ->name('members.data');
 
     Route::post('/members', [MemberController::class, 'store'])
+        ->middleware('permission:members.create')
         ->name('members.store');
 
     Route::get('/members/{member}/edit', [MemberController::class, 'edit'])
+        ->middleware('permission:members.update')
         ->name('members.edit');
 
     Route::put('/members/{member}', [MemberController::class, 'update'])
+        ->middleware('permission:members.update')
         ->name('members.update');
 
     Route::delete('/members/{member}', [MemberController::class, 'destroy'])
+        ->middleware('permission:members.delete')
         ->name('members.destroy');
 
     // ===================================
@@ -235,82 +265,108 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     // ===================================
 
     Route::get('/posts', [PostController::class, 'index'])
+        ->middleware('permission:posts.view')
         ->name('posts.index');
 
     Route::get('/posts/data', [PostController::class, 'data'])
+        ->middleware('permission:posts.view')
         ->name('posts.data');
 
     Route::post('/posts', [PostController::class, 'store'])
+        ->middleware('permission:posts.create')
         ->name('posts.store');
 
     Route::get('/posts/{post}/edit', [PostController::class, 'edit'])
+        ->middleware('permission:posts.update')
         ->name('posts.edit');
 
     Route::put('/posts/{post}', [PostController::class, 'update'])
+        ->middleware('permission:posts.update')
         ->name('posts.update');
 
     Route::delete('/posts/{post}', [PostController::class, 'destroy'])
+        ->middleware('permission:posts.delete')
         ->name('posts.destroy');
 
     // Jabatan dan kategori
-    Route::get('/positions', [PositionController::class, 'index'])->name('positions.index');
-    Route::post('/positions', [PositionController::class, 'store'])->name('positions.store');
-    Route::put('/positions/{position}', [PositionController::class, 'update'])->name('positions.update');
-    Route::delete('/positions/{position}', [PositionController::class, 'destroy'])->name('positions.destroy');
+    Route::get('/positions', [PositionController::class, 'index'])->middleware('permission:positions.view')->name('positions.index');
+    Route::post('/positions', [PositionController::class, 'store'])->middleware('permission:positions.create')->name('positions.store');
+    Route::put('/positions/{position}', [PositionController::class, 'update'])->middleware('permission:positions.update')->name('positions.update');
+    Route::delete('/positions/{position}', [PositionController::class, 'destroy'])->middleware('permission:positions.delete')->name('positions.destroy');
 
-    Route::get('/program-categories', [ProgramCategoryController::class, 'index'])->name('program-categories.index');
-    Route::post('/program-categories', [ProgramCategoryController::class, 'store'])->name('program-categories.store');
-    Route::put('/program-categories/{programCategory}', [ProgramCategoryController::class, 'update'])->name('program-categories.update');
-    Route::delete('/program-categories/{programCategory}', [ProgramCategoryController::class, 'destroy'])->name('program-categories.destroy');
+    Route::get('/program-categories', [ProgramCategoryController::class, 'index'])->middleware('permission:program-categories.view')->name('program-categories.index');
+    Route::post('/program-categories', [ProgramCategoryController::class, 'store'])->middleware('permission:program-categories.create')->name('program-categories.store');
+    Route::put('/program-categories/{programCategory}', [ProgramCategoryController::class, 'update'])->middleware('permission:program-categories.update')->name('program-categories.update');
+    Route::delete('/program-categories/{programCategory}', [ProgramCategoryController::class, 'destroy'])->middleware('permission:program-categories.delete')->name('program-categories.destroy');
 
     // Riwayat penugasan anggota
-    Route::get('/members/{member}/assignments', [MemberAssignmentController::class, 'index'])->name('members.assignments.index');
-    Route::post('/members/{member}/assignments', [MemberAssignmentController::class, 'store'])->name('members.assignments.store');
-    Route::delete('/members/{member}/assignments/{assignment}', [MemberAssignmentController::class, 'destroy'])->name('members.assignments.destroy');
+    Route::get('/members/{member}/assignments', [MemberAssignmentController::class, 'index'])->middleware('permission:assignments.view')->name('members.assignments.index');
+    Route::post('/members/{member}/assignments', [MemberAssignmentController::class, 'store'])->middleware('permission:assignments.create')->name('members.assignments.store');
+    Route::delete('/members/{member}/assignments/{assignment}', [MemberAssignmentController::class, 'destroy'])->middleware('permission:assignments.delete')->name('members.assignments.destroy');
 
     // Item media di dalam album
-    Route::get('/galleries/{gallery}/items', [GalleryItemController::class, 'index'])->name('galleries.items.index');
-    Route::post('/galleries/{gallery}/items', [GalleryItemController::class, 'store'])->name('galleries.items.store');
-    Route::delete('/galleries/{gallery}/items/{item}', [GalleryItemController::class, 'destroy'])->name('galleries.items.destroy');
+    Route::get('/galleries/{gallery}/items', [GalleryItemController::class, 'index'])->middleware('permission:gallery-items.view')->name('galleries.items.index');
+    Route::post('/galleries/{gallery}/items', [GalleryItemController::class, 'store'])->middleware('permission:gallery-items.create')->name('galleries.items.store');
+    Route::delete('/galleries/{gallery}/items/{item}', [GalleryItemController::class, 'destroy'])->middleware('permission:gallery-items.delete')->name('galleries.items.destroy');
 
     // Pesan kontak
-    Route::get('/contact-messages', [ContactMessageController::class, 'index'])->name('contact-messages.index');
-    Route::put('/contact-messages/{contactMessage}', [ContactMessageController::class, 'update'])->name('contact-messages.update');
-    Route::delete('/contact-messages/{contactMessage}', [ContactMessageController::class, 'destroy'])->name('contact-messages.destroy');
+    Route::get('/contact-messages', [ContactMessageController::class, 'index'])->middleware('permission:messages.view')->name('contact-messages.index');
+    Route::put('/contact-messages/{contactMessage}', [ContactMessageController::class, 'update'])->middleware('permission:messages.handle')->name('contact-messages.update');
+    Route::delete('/contact-messages/{contactMessage}', [ContactMessageController::class, 'destroy'])->middleware('permission:messages.archive')->name('contact-messages.destroy');
 
-    Route::get('/users', [UserController::class, 'index'])->name('users.index');
-    Route::post('/users', [UserController::class, 'store'])->name('users.store');
-    Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');
-    Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
+    Route::get('/users', [UserController::class, 'index'])->middleware('permission:users.view')->name('users.index');
+    Route::post('/users', [UserController::class, 'store'])->middleware('permission:users.create')->name('users.store');
+    Route::put('/users/{user}', [UserController::class, 'update'])->middleware('permission:users.update')->name('users.update');
+    Route::delete('/users/{user}', [UserController::class, 'destroy'])->middleware('permission:users.delete')->name('users.destroy');
 
-    Route::get('/tags', [TagController::class, 'index'])->name('tags.index');
-    Route::post('/tags', [TagController::class, 'store'])->name('tags.store');
-    Route::delete('/tags/{tag}', [TagController::class, 'destroy'])->name('tags.destroy');
+    Route::get('/tags', [TagController::class, 'index'])->middleware('permission:tags.view')->name('tags.index');
+    Route::post('/tags', [TagController::class, 'store'])->middleware('permission:tags.create')->name('tags.store');
+    Route::delete('/tags/{tag}', [TagController::class, 'destroy'])->middleware('permission:tags.delete')->name('tags.destroy');
 
-    Route::get('/activity-logs', [ActivityLogController::class, 'index'])->name('activity-logs.index');
+    Route::get('/activity-logs', [ActivityLogController::class, 'index'])->middleware('permission:activity-logs.view')->name('activity-logs.index');
 
     // Profil Organisasi
- // Profil Organisasi
     Route::get('/organization-profile', [
         \App\Http\Controllers\Admin\OrganizationProfileController::class,
         'edit'
-    ])->name('organization-profile.edit');
+    ])->middleware('permission:profile.view')->name('organization-profile.edit');
 
     Route::match(['put', 'post'], '/organization-profile', [
         \App\Http\Controllers\Admin\OrganizationProfileController::class,
         'update'
-    ])->name('organization-profile.update');
+    ])->middleware('permission:profile.update')->name('organization-profile.update');
 });
 
 Route::get('/sitemap.xml', function () {
 
-    $programs = Program::where('status', 'published')
+    $programs = Program::query()
+        ->where(function ($query) {
+            $query->where('publication_status', 'published')
+                ->orWhere(function ($legacy) {
+                    $legacy->whereNull('publication_status')
+                        ->where('status', 'published');
+                });
+        })
         ->get();
 
-    $galleries = Gallery::where('status', 'published')
+    $galleries = Gallery::query()
+        ->where(function ($query) {
+            $query->where('publication_status', 'published')
+                ->orWhere(function ($legacy) {
+                    $legacy->whereNull('publication_status')
+                        ->where('status', 'published');
+                });
+        })
         ->get();
 
-    $posts = Post::where('status', 'published')
+    $posts = Post::query()
+        ->where(function ($query) {
+            $query->where('publication_status', 'published')
+                ->orWhere(function ($legacy) {
+                    $legacy->whereNull('publication_status')
+                        ->where('status', 'published');
+                });
+        })
         ->whereNotNull('published_at')
         ->where('published_at', '<=', now())
         ->get();

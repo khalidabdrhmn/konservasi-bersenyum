@@ -9,6 +9,7 @@ use App\Models\Division;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use App\Support\ActivityLogger;
 
 class MemberController extends Controller
 {
@@ -79,16 +80,20 @@ class MemberController extends Controller
             'linkedin' => 'nullable|url',
             'start_date' => 'nullable|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
+            'is_public' => 'nullable|boolean',
         ]);
 
         if ($request->hasFile('photo')) {
             $validated['photo'] = $request->file('photo')->store('members', 'public');
         }
 
+        $validated['is_public'] = $request->boolean('is_public');
         $validated['slug'] = $this->generateSlug($validated['name']);
         $validated['user_id'] = auth()->id();
 
         $member = Member::create($validated);
+
+        ActivityLogger::log('members.create', $member, ['name' => $member->name]);
 
         return response()->json([
             'success' => true,
@@ -130,6 +135,7 @@ class MemberController extends Controller
             'linkedin' => 'nullable|url',
             'start_date' => 'nullable|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
+            'is_public' => 'nullable|boolean',
         ]);
 
         $oldPhoto = $member->photo;
@@ -139,10 +145,14 @@ class MemberController extends Controller
         } else {
             $validated['photo'] = $oldPhoto;
         }
+$validated['slug'] = $member->name === $validated['name']
+            ? $member->slug
+            : $this->generateSlug($validated['name'], $member->id);
 
-        $validated['slug'] = $member->name === $validated['name'] ? $member->slug : $this->generateSlug($validated['name'], $member->id);
+        $validated['is_public'] = $request->boolean('is_public');
 
         $member->update($validated);
+        ActivityLogger::log('members.update', $member, ['name' => $member->name]);
 
         return response()->json([
             'success' => true,
@@ -152,6 +162,7 @@ class MemberController extends Controller
 
     public function destroy(Member $member)
     {
+        ActivityLogger::log('members.destroy', $member, ['name' => $member->name]);
         $member->delete();
 
         return response()->json([

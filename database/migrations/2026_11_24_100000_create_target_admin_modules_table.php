@@ -198,5 +198,116 @@ return new class extends Migration
         Schema::dropIfExists('program_categories');
         Schema::dropIfExists('member_assignments');
         Schema::dropIfExists('positions');
+
+        // T1.7 — Lepas kolom target yang ditambahkan ke tabel existing agar
+        // rollback bersih. Foreign key di-drop lebih dulu bila ada.
+        Schema::table('management_periods', function (Blueprint $table) {
+            if (Schema::hasColumn('management_periods', 'slug')) {
+                $table->dropUnique(['slug']);
+            }
+            if (Schema::hasColumn('management_periods', 'status')) {
+                $table->dropIndex(['status']);
+            }
+        });
+        Schema::table('management_periods', function (Blueprint $table) {
+            $columns = array_values(array_filter(
+                ['slug', 'status'],
+                fn ($column) => Schema::hasColumn('management_periods', $column)
+            ));
+            if ($columns !== []) {
+                $table->dropColumn($columns);
+            }
+        });
+
+        Schema::table('divisions', function (Blueprint $table) {
+            if (Schema::hasColumn('divisions', 'management_period_id')) {
+                $table->dropForeign(['management_period_id']);
+            }
+        });
+        Schema::table('divisions', function (Blueprint $table) {
+            $columns = array_values(array_filter(
+                ['management_period_id', 'sort_order'],
+                fn ($column) => Schema::hasColumn('divisions', $column)
+            ));
+            if ($columns !== []) {
+                $table->dropColumn($columns);
+            }
+        });
+
+        Schema::table('programs', function (Blueprint $table) {
+            if (Schema::hasColumn('programs', 'management_period_id')) {
+                $table->dropForeign(['management_period_id']);
+            }
+            if (Schema::hasColumn('programs', 'program_category_id')) {
+                $table->dropForeign(['program_category_id']);
+            }
+        });
+        Schema::table('programs', function (Blueprint $table) {
+            $columns = array_values(array_filter(
+                ['management_period_id', 'program_category_id', 'implementation_status', 'publication_status'],
+                fn ($column) => Schema::hasColumn('programs', $column)
+            ));
+            if ($columns !== []) {
+                $table->dropColumn($columns);
+            }
+        });
+
+        Schema::table('galleries', function (Blueprint $table) {
+            if (Schema::hasColumn('galleries', 'management_period_id')) {
+                $table->dropForeign(['management_period_id']);
+            }
+            if (Schema::hasColumn('galleries', 'program_id')) {
+                $table->dropForeign(['program_id']);
+            }
+        });
+        Schema::table('galleries', function (Blueprint $table) {
+            $columns = array_values(array_filter(
+                ['management_period_id', 'program_id', 'publication_status'],
+                fn ($column) => Schema::hasColumn('galleries', $column)
+            ));
+            if ($columns !== []) {
+                $table->dropColumn($columns);
+            }
+        });
+
+        Schema::table('posts', function (Blueprint $table) {
+            if (Schema::hasColumn('posts', 'management_period_id')) {
+                $table->dropForeign(['management_period_id']);
+            }
+        });
+        Schema::table('posts', function (Blueprint $table) {
+            $columns = array_values(array_filter(
+                ['management_period_id', 'post_type', 'publication_status'],
+                fn ($column) => Schema::hasColumn('posts', $column)
+            ));
+            if ($columns !== []) {
+                $table->dropColumn($columns);
+            }
+        });
+
+        Schema::table('organization_profiles', function (Blueprint $table) {
+            $columns = array_values(array_filter(
+                ['vision', 'mission', 'tiktok'],
+                fn ($column) => Schema::hasColumn('organization_profiles', $column)
+            ));
+            if ($columns !== []) {
+                $table->dropColumn($columns);
+            }
+        });
+
+        Schema::table('members', function (Blueprint $table) {
+            if (Schema::hasColumn('members', 'student_id')) {
+                $table->dropIndex(['student_id']);
+            }
+        });
+        Schema::table('members', function (Blueprint $table) {
+            $columns = array_values(array_filter(
+                ['full_name', 'display_name', 'student_id', 'study_program', 'university', 'cohort_year', 'is_public'],
+                fn ($column) => Schema::hasColumn('members', $column)
+            ));
+            if ($columns !== []) {
+                $table->dropColumn($columns);
+            }
+        });
     }
 };

@@ -36,9 +36,19 @@ function formatAdminDate(value) {
         },
         posts: {
             key: 'post', plural: 'posts', table: 'postTableBody', modal: 'postModal', form: 'postForm', id: 'postId',
-            search: 'searchPost', add: 'addPostBtn', save: 'savePostBtn', fields: [['title', 'postTitle'], ['excerpt', 'postExcerpt'], ['content', 'postContent'], ['status', 'postStatus'], ['sort_order', 'postSortOrder']],
+            search: 'searchPost', add: 'addPostBtn', save: 'savePostBtn', fields: [['title', 'postTitle'], ['excerpt', 'postExcerpt'], ['content', 'postContent'], ['status', 'postStatus'], ['post_type', 'postType'], ['sort_order', 'postSortOrder']],
             row: (item, number) => `<tr><td>${number}</td><td class="post-title">${escapeHtml(item.title)}</td><td>${escapeHtml(item.excerpt || '-')}</td><td><span class="badge ${item.status === 'published' ? 'badge-published' : 'badge-draft'}">${escapeHtml(item.status)}</span></td><td>${escapeHtml(item.author || '-')}</td>${actions(item.id)}</tr>`,
             filter: () => ({ status: byId('filterPostStatus')?.value || '' }),
+            beforeEdit: item => {
+                const select = byId('postTags');
+                if (!select) return;
+                const ids = (item.tag_ids || []).map(String);
+                Array.from(select.options).forEach(option => { option.selected = ids.includes(option.value); });
+            },
+            reset: () => {
+                const select = byId('postTags');
+                if (select) Array.from(select.options).forEach(option => { option.selected = false; });
+            },
         },
     };
 

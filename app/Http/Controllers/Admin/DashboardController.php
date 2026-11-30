@@ -26,29 +26,49 @@ class DashboardController extends Controller
         // Statistik program
         $totalPrograms = Program::count();
 
-        $publishedPrograms = Program::where(
-            'status',
-            'published'
-        )->count();
+        $publishedPrograms = Program::query()
+            ->where(function ($query) {
+                $query->where('publication_status', 'published')
+                    ->orWhere(function ($legacy) {
+                        $legacy->whereNull('publication_status')
+                            ->where('status', 'published');
+                    });
+            })
+            ->count();
 
-        $draftPrograms = Program::where(
-            'status',
-            'draft'
-        )->count();
+        $draftPrograms = Program::query()
+            ->where(function ($query) {
+                $query->where('publication_status', 'draft')
+                    ->orWhere(function ($legacy) {
+                        $legacy->whereNull('publication_status')
+                            ->where('status', 'draft');
+                    });
+            })
+            ->count();
 
 
         // Statistik galeri
         $totalGalleries = Gallery::count();
 
-        $publishedGalleries = Gallery::where(
-            'status',
-            'published'
-        )->count();
+        $publishedGalleries = Gallery::query()
+            ->where(function ($query) {
+                $query->where('publication_status', 'published')
+                    ->orWhere(function ($legacy) {
+                        $legacy->whereNull('publication_status')
+                            ->where('status', 'published');
+                    });
+            })
+            ->count();
 
-        $draftGalleries = Gallery::where(
-            'status',
-            'draft'
-        )->count();
+        $draftGalleries = Gallery::query()
+            ->where(function ($query) {
+                $query->where('publication_status', 'draft')
+                    ->orWhere(function ($legacy) {
+                        $legacy->whereNull('publication_status')
+                            ->where('status', 'draft');
+                    });
+            })
+            ->count();
 
         $totalPosts = Post::count();
         $totalMembers = Member::count();

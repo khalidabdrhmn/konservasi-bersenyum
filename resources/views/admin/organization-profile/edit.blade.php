@@ -250,23 +250,29 @@
                 Media Sosial
             </h5>
             <div class="row g-3">
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <label class="form-label fw-semibold">Instagram</label>
                     <input type="url" name="instagram"
                            value="{{ old('instagram', $profile?->instagram ?? '') }}"
                            class="form-control" placeholder="https://instagram.com/...">
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <label class="form-label fw-semibold">Facebook</label>
                     <input type="url" name="facebook"
                            value="{{ old('facebook', $profile?->facebook ?? '') }}"
                            class="form-control" placeholder="https://facebook.com/...">
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <label class="form-label fw-semibold">YouTube</label>
                     <input type="url" name="youtube"
                            value="{{ old('youtube', $profile?->youtube ?? '') }}"
                            class="form-control" placeholder="https://youtube.com/...">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold">TikTok</label>
+                    <input type="url" name="tiktok"
+                           value="{{ old('tiktok', $profile?->tiktok ?? '') }}"
+                           class="form-control" placeholder="https://tiktok.com/@...">
                 </div>
             </div>
         </div>

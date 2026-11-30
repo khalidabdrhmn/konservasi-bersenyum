@@ -9,7 +9,15 @@ class PostController extends Controller
 {
     public function index()
     {
-        $posts = Post::where('status', 'published')
+        $posts = Post::query()
+            ->with('tags')
+            ->where(function ($query) {
+                $query->where('publication_status', 'published')
+                    ->orWhere(function ($legacy) {
+                        $legacy->whereNull('publication_status')
+                            ->where('status', 'published');
+                    });
+            })
             ->whereNotNull('published_at')
             ->where('published_at', '<=', now())
             ->orderBy('sort_order')
@@ -21,7 +29,10 @@ class PostController extends Controller
 
     public function show(Post $post)
     {
-        abort_unless($post->status === 'published' && $post->published_at?->isPast(), 404);
+        $isPublished = $post->publication_status === 'published'
+            || ($post->publication_status === null && $post->status === 'published');
+
+        abort_unless($isPublished && $post->published_at?->isPast(), 404);
 
         return view('frontend.posts.show', compact('post'));
     }

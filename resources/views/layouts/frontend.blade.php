@@ -647,12 +647,18 @@
                         <i class="bi bi-facebook"></i>
                     </a>
                 @endif
-
                 @if($orgProfile?->youtube)
                     <a href="{{ $orgProfile->youtube }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
                         <i class="bi bi-youtube"></i>
                     </a>
                 @endif
+
+                @if($orgProfile?->tiktok)
+                    <a href="{{ $orgProfile->tiktok }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                        <i class="bi bi-tiktok"></i>
+                    </a>
+                @endif
+
             </div>
 
         </div>
@@ -830,6 +836,12 @@
                     @if($orgProfile?->youtube)
                         <a href="{{ $orgProfile->youtube }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
                             <i class="bi bi-youtube"></i>
+                        </a>
+                    @endif
+
+                    @if($orgProfile?->tiktok)
+                        <a href="{{ $orgProfile->tiktok }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                            <i class="bi bi-tiktok"></i>
                         </a>
                     @endif
 

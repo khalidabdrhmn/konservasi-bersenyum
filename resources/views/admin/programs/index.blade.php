@@ -492,7 +492,32 @@
                     </div>
 
 
-                    <!-- RINGKASAN -->
+                    <!-- KATEGORI TARGET (OPSIONAL) -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Kategori Target <span class="text-secondary fw-normal">(opsional)</span>
+                        </label>
+
+                        <select
+                            class="form-select"
+                            name="program_category_id"
+                            id="programCategory">
+
+                            <option value="">Tanpa Kategori Target</option>
+
+                            @foreach($categories as $category)
+                            <option value="{{ $category->id }}">{{ $category->name }}</option>
+                            @endforeach
+
+                        </select>
+
+                        <small class="text-secondary">
+                            Kategori dari modul Kategori Program (dual-write dengan kolom kategori legacy).
+                        </small>
+
+                    </div>
 
                     <div class="mb-3">
 
@@ -1197,6 +1222,9 @@ async function editProgram(id) {
 
         document.getElementById('category').value =
             program.category;
+
+        document.getElementById('programCategory').value =
+            program.program_category_id ?? '';
 
         document.getElementById('excerpt').value =
             program.excerpt ?? '';

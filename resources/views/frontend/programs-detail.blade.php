@@ -11,7 +11,7 @@
 
         <a href="{{ route('frontend.programs') }}"
            class="text-decoration-none"
-           style="color:#801629">
+           style="color: var(--primary); text-decoration:none">
 
             <i class="bi bi-arrow-left"></i>
             Kembali ke Program
@@ -24,15 +24,21 @@
 
                 @if($program->image)
                     <img
-                        src="{{ asset('storage/'.$program->image) }}"
+                        src="{{ Storage::url($program->image) }}"
                         class="img-fluid rounded-4 w-100 mb-4"
                         style="max-height:450px;object-fit:cover"
                         alt="{{ $program->title }}">
                 @endif
 
                 <span class="badge text-bg-warning mb-3">
-                    {{ $program->category }}
+                    {{ $program->programCategory?->name ?? $program->category }}
                 </span>
+
+                @if($program->implementation_status)
+                <span class="badge text-bg-secondary mb-3">
+                    {{ ucfirst($program->implementation_status) }}
+                </span>
+                @endif
 
                 <h1 class="section-title">
                     {{ $program->title }}
@@ -66,7 +72,7 @@
                             <a
                                 href="{{ route('frontend.programs.show', $related->slug) }}"
                                 class="fw-bold text-decoration-none"
-                                style="color:#801629">
+                                style="color: var(--primary); text-decoration:none">
 
                                 {{ $related->title }}
 

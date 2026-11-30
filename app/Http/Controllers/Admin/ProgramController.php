@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Program;
+use App\Models\ProgramCategory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use App\Support\ActivityLogger;
 
 class ProgramController extends Controller
 {
@@ -15,7 +17,9 @@ class ProgramController extends Controller
      */
     public function index()
     {
-        return view('admin.programs.index');
+        $categories = ProgramCategory::orderBy('name')->get(['id', 'name']);
+
+        return view('admin.programs.index', compact('categories'));
     }
 
 
@@ -60,6 +64,7 @@ class ProgramController extends Controller
                 'title' => $program->title,
                 'slug' => $program->slug,
                 'category' => $program->category,
+                'program_category_id' => $program->program_category_id,
                 'excerpt' => $program->excerpt,
                 'image_url' => $this->getProgramImageUrl($program->image),
                 'status' => $program->status,
@@ -95,6 +100,8 @@ class ProgramController extends Controller
             'title' => 'required|string|max:255',
 
             'category' => 'required|string|max:100',
+
+            'program_category_id' => 'nullable|exists:program_categories,id',
 
             'excerpt' => 'nullable|string|max:500',
 
@@ -133,7 +140,13 @@ class ProgramController extends Controller
                 ? now()
                 : null;
 
+        // T1.4 — Isi kolom target sebagai mirror status legacy (additive).
+        $validated['publication_status'] = $validated['status'];
+        $validated['implementation_status'] = $validated['implementation_status'] ?? 'planned';
+
         $program = Program::create($validated);
+
+        ActivityLogger::log('programs.create', $program, ['title' => $program->title]);
 
         return response()->json([
 
@@ -160,6 +173,7 @@ class ProgramController extends Controller
                 'id' => $program->id,
                 'title' => $program->title,
                 'category' => $program->category,
+                'program_category_id' => $program->program_category_id,
                 'excerpt' => $program->excerpt,
                 'description' => $program->description,
                 'status' => $program->status,
@@ -181,6 +195,8 @@ class ProgramController extends Controller
             'title' => 'required|string|max:255',
 
             'category' => 'required|string|max:100',
+
+            'program_category_id' => 'nullable|exists:program_categories,id',
 
             'excerpt' => 'nullable|string|max:500',
 
@@ -227,7 +243,13 @@ class ProgramController extends Controller
 
         }
 
+        // T1.4 — Jaga sinkronisasi kolom target dengan status legacy.
+        $validated['publication_status'] = $validated['status'];
+        $validated['implementation_status'] = $validated['implementation_status'] ?? $program->implementation_status ?? 'planned';
+
         $program->update($validated);
+
+        ActivityLogger::log('programs.update', $program, ['title' => $program->title]);
 
         return response()->json([
 
@@ -244,6 +266,7 @@ class ProgramController extends Controller
      */
     public function destroy(Program $program)
     {
+        ActivityLogger::log('programs.destroy', $program, ['title' => $program->title]);
         $program->delete();
 
         return response()->json([

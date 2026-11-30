@@ -388,6 +388,20 @@
 
                     </div>
 
+                    <div class="mb-3">
+
+                        <div class="form-check">
+
+                            <input class="form-check-input" type="checkbox" name="is_public" value="1" id="memberIsPublic">
+
+                            <label class="form-check-label" for="memberIsPublic">
+                                Tampilkan di halaman publik (is_public)
+                            </label>
+
+                        </div>
+
+                    </div>
+
                     <!-- FOTO -->
 
                     <div class="mb-3">

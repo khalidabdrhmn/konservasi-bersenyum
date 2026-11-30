@@ -40,12 +40,28 @@ class AdminUserSeeder extends Seeder
 
         $permissions = [
             'dashboard.view',
-            'periods.manage', 'divisions.manage', 'positions.manage',
-            'members.manage', 'assignments.manage',
-            'programs.manage', 'program-categories.manage',
-            'galleries.manage', 'gallery-items.manage',
-            'posts.manage', 'tags.manage',
-            'messages.manage', 'profile.manage', 'users.manage',
+            // Periode
+            'periods.view', 'periods.create', 'periods.update', 'periods.archive',
+            // Divisi & jabatan
+            'divisions.view', 'divisions.create', 'divisions.update', 'divisions.delete',
+            'positions.view', 'positions.create', 'positions.update', 'positions.delete',
+            // Anggota & penugasan
+            'members.view', 'members.create', 'members.update', 'members.delete',
+            'assignments.view', 'assignments.create', 'assignments.delete',
+            // Program & kategori
+            'programs.view', 'programs.create', 'programs.update', 'programs.delete', 'programs.publish',
+            'program-categories.view', 'program-categories.create', 'program-categories.update', 'program-categories.delete',
+            // Galeri & media
+            'galleries.view', 'galleries.create', 'galleries.update', 'galleries.delete', 'galleries.upload',
+            'gallery-items.view', 'gallery-items.create', 'gallery-items.delete',
+            // Konten
+            'posts.view', 'posts.create', 'posts.update', 'posts.delete', 'posts.publish', 'posts.archive',
+            'tags.view', 'tags.create', 'tags.delete',
+            // Operasional
+            'messages.view', 'messages.handle', 'messages.archive',
+            'profile.view', 'profile.update',
+            'users.view', 'users.create', 'users.update', 'users.delete',
+            'activity-logs.view',
         ];
         foreach ($permissions as $permission) {
             Permission::findOrCreate($permission, 'web');

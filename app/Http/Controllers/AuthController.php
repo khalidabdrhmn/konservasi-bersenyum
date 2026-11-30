@@ -10,7 +10,7 @@ class AuthController extends Controller
     // Menampilkan halaman login
     public function showLogin()
     {
-        if (Auth::check() && Auth::user()->is_admin) {
+        if (Auth::check() && Auth::user()->hasAnyRole(['super-admin', 'admin', 'editor'])) {
             return redirect()->route('admin.dashboard');
         }
 
@@ -38,9 +38,9 @@ class AuthController extends Controller
             ], 422);
         }
 
-        // Memeriksa hak akses administrator
+        // Memeriksa hak akses administrator (Spatie sebagai sumber utama).
         $user = Auth::user();
-        if (!$user->is_admin && !$user->hasAnyRole(['super-admin', 'admin', 'editor'])) {
+        if (!$user->hasAnyRole(['super-admin', 'admin', 'editor'])) {
             Auth::logout();
 
             $request->session()->invalidate();

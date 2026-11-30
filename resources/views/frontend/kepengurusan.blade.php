@@ -40,18 +40,16 @@
 
                         <h6 class="card-title fw-bold mb-3">Pilih Periode</h6>
 
-                        <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                        <div class="d-flex flex-wrap gap-2">
 
                             @foreach($periods as $period)
 
-                            <label class="btn btn-outline-{{ $activePeriod && $period->id === $activePeriod->id ? 'primary' : 'secondary' }} btn-{{ $activePeriod && $period->id === $activePeriod->id ? '' : 'fade' }}">
-
-                                <input type="radio" name="period" value="{{ $period->id }}"
-                                    {{ $activePeriod && $period->id === $activePeriod->id ? 'checked' : '' }}>
+                            <a href="{{ route('frontend.kepengurusan', ['period' => $period->id]) }}"
+                               class="btn btn-{{ $selectedPeriod && $period->id === $selectedPeriod->id ? 'primary' : 'outline-secondary' }}">
 
                                 {{ $period->name }}
 
-                            </label>
+                            </a>
 
                             @endforeach
 

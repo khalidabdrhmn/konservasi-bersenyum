@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\ContactMessage;
+use App\Support\ActivityLogger;
 use Illuminate\Http\Request;
 
 class ContactMessageController extends Controller
@@ -23,6 +24,7 @@ class ContactMessageController extends Controller
         $validated['handled_by'] = auth()->id();
         $validated['handled_at'] = now();
         $contactMessage->update($validated);
+        ActivityLogger::log('messages.handle', $contactMessage, ['status' => $contactMessage->status]);
         return back()->with('success', 'Pesan berhasil diperbarui.');
     }
 

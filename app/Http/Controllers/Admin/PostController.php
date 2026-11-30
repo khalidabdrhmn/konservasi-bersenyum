@@ -4,20 +4,24 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Post;
+use App\Models\Tag;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use App\Support\ActivityLogger;
 
 class PostController extends Controller
 {
     public function index()
     {
-        return view('admin.posts.index');
+        $tags = Tag::orderBy('name')->get(['id', 'name']);
+
+        return view('admin.posts.index', compact('tags'));
     }
 
     public function data(Request $request)
     {
-        $query = Post::with('user');
+        $query = Post::with(['user', 'tags']);
 
         if ($request->filled('search')) {
             $search = $request->search;
@@ -41,6 +45,8 @@ class PostController extends Controller
                 'excerpt' => $post->excerpt,
                 'image_url' => $post->image ? Storage::url($post->image) : null,
                 'status' => $post->status,
+                'post_type' => $post->post_type,
+                'tag_ids' => $post->tags->pluck('id')->all(),
                 'published_at' => $post->published_at,
                 'sort_order' => $post->sort_order,
                 'author' => $post->user?->name,
@@ -68,6 +74,9 @@ class PostController extends Controller
             'content' => 'required|string',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'status' => 'required|in:draft,published',
+            'post_type' => 'nullable|in:article,pengumuman,agenda',
+            'tag_ids' => 'nullable|array',
+            'tag_ids.*' => 'exists:tags,id',
             'sort_order' => 'nullable|integer|min:0',
         ]);
 
@@ -79,13 +88,23 @@ class PostController extends Controller
         $validated['user_id'] = auth()->id();
         $validated['sort_order'] = $validated['sort_order'] ?? 0;
 
+        // T1.6 — Isi kolom target (post_type + publication_status) sebagai mirror.
+        $validated['post_type'] = $validated['post_type'] ?? 'article';
+        $validated['publication_status'] = $validated['status'];
+
         if ($validated['status'] === 'published') {
             $validated['published_at'] = now();
         } else {
             $validated['published_at'] = null;
         }
 
+        $tagIds = $validated['tag_ids'] ?? [];
+        unset($validated['tag_ids']);
+
         $post = Post::create($validated);
+        $post->tags()->sync($tagIds);
+
+        ActivityLogger::log('posts.create', $post, ['title' => $post->title]);
 
         return response()->json([
             'success' => true,
@@ -105,6 +124,8 @@ class PostController extends Controller
                 'content' => $post->content,
                 'image_url' => $post->image ? Storage::url($post->image) : null,
                 'status' => $post->status,
+                'post_type' => $post->post_type,
+                'tag_ids' => $post->tags->pluck('id')->all(),
                 'sort_order' => $post->sort_order,
             ],
         ]);
@@ -118,6 +139,9 @@ class PostController extends Controller
             'content' => 'required|string',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'status' => 'required|in:draft,published',
+            'post_type' => 'nullable|in:article,pengumuman,agenda',
+            'tag_ids' => 'nullable|array',
+            'tag_ids.*' => 'exists:tags,id',
             'sort_order' => 'nullable|integer|min:0',
         ]);
 
@@ -133,13 +157,23 @@ class PostController extends Controller
 
         $validated['sort_order'] = $validated['sort_order'] ?? 0;
 
+        // T1.6 — Jaga sinkronisasi kolom target.
+        $validated['post_type'] = $validated['post_type'] ?? $post->post_type ?? 'article';
+        $validated['publication_status'] = $validated['status'];
+
         if ($validated['status'] === 'published') {
             $validated['published_at'] = $post->published_at ?? now();
         } else {
             $validated['published_at'] = null;
         }
 
+        $tagIds = $validated['tag_ids'] ?? [];
+        unset($validated['tag_ids']);
+
         $post->update($validated);
+        $post->tags()->sync($tagIds);
+
+        ActivityLogger::log('posts.update', $post, ['title' => $post->title]);
 
         return response()->json([
             'success' => true,
@@ -149,6 +183,7 @@ class PostController extends Controller
 
     public function destroy(Post $post)
     {
+        ActivityLogger::log('posts.destroy', $post, ['title' => $post->title]);
         $post->delete();
 
         return response()->json([

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\OrganizationProfile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use App\Support\ActivityLogger;
 
 class OrganizationProfileController extends Controller
 {
@@ -36,6 +37,7 @@ class OrganizationProfileController extends Controller
             'instagram'         => 'nullable|url|max:255',
             'facebook'          => 'nullable|url|max:255',
             'youtube'           => 'nullable|url|max:255',
+            'tiktok'            => 'nullable|url|max:255',
             'footer_text'       => 'nullable|string|max:255',
         ]);
 
@@ -60,6 +62,8 @@ class OrganizationProfileController extends Controller
             ['id' => 1],
             $validated
         );
+
+        ActivityLogger::log('profile.update', $updatedProfile, ['name' => $updatedProfile->name]);
 
         if ($request->expectsJson() || $request->ajax()) {
             return response()->json([

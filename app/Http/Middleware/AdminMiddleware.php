@@ -18,9 +18,9 @@ class AdminMiddleware
             return redirect()->route('login');
         }
 
-        // Memastikan pengguna adalah administrator
+        // Memastikan pengguna adalah administrator (Spatie sebagai sumber utama).
         $user = auth()->user();
-        if (!$user->is_admin && !$user->hasAnyRole(['super-admin', 'admin', 'editor'])) {
+        if (!$user->hasAnyRole(['super-admin', 'admin', 'editor'])) {
             abort(403, 'Anda tidak memiliki akses administrator.');
         }
 

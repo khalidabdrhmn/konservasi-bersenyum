@@ -80,9 +80,9 @@
             {{-- KARTU VISI (KIRI) --}}
             <div class="col-12 col-md-6">
                 <div class="h-100 p-4 p-lg-5 rounded-4 shadow-sm text-white d-flex flex-column"
-                     style="background: linear-gradient(135deg, #801629 0%, #5d1020 100%);">
+                     style="background: linear-gradient(135deg, #102f50 0%, #0a2038 100%);">
 
-                    <h3 class="fw-bold mb-4 text-center" style="color: #f0d77a;">
+                    <h3 class="fw-bold mb-4 text-center" style="color: #e5b94f;">
                         Visi
                     </h3>
 
@@ -104,9 +104,9 @@
             {{-- KARTU MISI (KANAN) --}}
             <div class="col-12 col-md-6">
                 <div class="h-100 p-4 p-lg-5 rounded-4 shadow-sm text-white d-flex flex-column"
-                     style="background: linear-gradient(135deg, #801629 0%, #5d1020 100%);">
+                     style="background: linear-gradient(135deg, #102f50 0%, #0a2038 100%);">
 
-                    <h3 class="fw-bold mb-4 text-center" style="color: #f0d77a;">
+                    <h3 class="fw-bold mb-4 text-center" style="color: #e5b94f;">
                         Misi
                     </h3>
 

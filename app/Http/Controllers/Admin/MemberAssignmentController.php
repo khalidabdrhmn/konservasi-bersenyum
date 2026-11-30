@@ -7,6 +7,7 @@ use App\Models\Member;
 use App\Models\MemberAssignment;
 use App\Models\Position;
 use Illuminate\Http\Request;
+use App\Support\ActivityLogger;
 
 class MemberAssignmentController extends Controller
 {
@@ -32,12 +33,14 @@ class MemberAssignmentController extends Controller
             ['position_id' => $validated['position_id']],
             $validated
         );
+        ActivityLogger::log('assignments.create', $member, ['position_id' => $validated['position_id']]);
         return back()->with('success', 'Penugasan anggota berhasil disimpan.');
     }
 
     public function destroy(Member $member, MemberAssignment $assignment)
     {
         abort_unless($assignment->member_id === $member->id, 404);
+        ActivityLogger::log('assignments.destroy', $member, ['assignment_id' => $assignment->id]);
         $assignment->delete();
         return back()->with('success', 'Penugasan berhasil dihapus.');
     }

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use App\Support\ActivityLogger;
 use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
@@ -27,11 +28,11 @@ class UserController extends Controller
             'roles.*' => 'exists:roles,name',
         ]);
         $validated['password'] = Hash::make($validated['password']);
-        $validated['is_admin'] = true;
         $roles = $validated['roles'] ?? [];
         unset($validated['roles']);
         $user = User::create($validated);
         $user->syncRoles($roles);
+        ActivityLogger::log('users.create', $user, ['name' => $user->name]);
         return back()->with('success', 'Pengguna berhasil ditambahkan.');
     }
 
@@ -61,6 +62,7 @@ class UserController extends Controller
         if ($user->id === auth()->id()) {
             return back()->with('error', 'Anda tidak dapat menghapus akun yang sedang digunakan.');
         }
+        ActivityLogger::log('users.destroy', $user, ['name' => $user->name]);
         $user->delete();
         return back()->with('success', 'Pengguna berhasil dihapus.');
     }

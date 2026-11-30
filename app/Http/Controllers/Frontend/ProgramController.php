@@ -9,7 +9,15 @@ class ProgramController extends Controller
 {
     public function index()
     {
-        $programs = Program::where('status', 'published')
+        $programs = Program::query()
+            ->with('programCategory')
+            ->where(function ($query) {
+                $query->where('publication_status', 'published')
+                    ->orWhere(function ($legacy) {
+                        $legacy->whereNull('publication_status')
+                            ->where('status', 'published');
+                    });
+            })
             ->orderBy('sort_order')
             ->orderByDesc('created_at')
             ->paginate(9);
@@ -19,9 +27,21 @@ class ProgramController extends Controller
 
     public function show(Program $program)
     {
-        abort_unless($program->status === 'published', 404);
+        $isPublished = $program->publication_status === 'published'
+            || ($program->publication_status === null && $program->status === 'published');
 
-        $relatedPrograms = Program::where('status', 'published')
+        abort_unless($isPublished, 404);
+
+        $program->load('programCategory');
+
+        $relatedPrograms = Program::query()
+            ->where(function ($query) {
+                $query->where('publication_status', 'published')
+                    ->orWhere(function ($legacy) {
+                        $legacy->whereNull('publication_status')
+                            ->where('status', 'published');
+                    });
+            })
             ->where('id', '!=', $program->id)
             ->where('category', $program->category)
             ->orderBy('sort_order')

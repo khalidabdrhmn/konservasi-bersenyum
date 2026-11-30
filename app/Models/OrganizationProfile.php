@@ -24,6 +24,7 @@ class OrganizationProfile extends Model
         'instagram',
         'facebook',
         'youtube',
+        'tiktok',
         'footer_text',
     ];
 }

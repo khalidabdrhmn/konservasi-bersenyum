@@ -371,6 +371,54 @@
                         <div class="col-md-6 mb-3">
 
                             <label class="form-label">
+                                Tipe Post
+                            </label>
+
+                            <select
+                                class="form-select"
+                                name="post_type"
+                                id="postType">
+
+                                <option value="article">Artikel / Berita</option>
+                                <option value="pengumuman">Pengumuman</option>
+                                <option value="agenda">Agenda</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Tag
+                        </label>
+
+                        <select
+                            class="form-select"
+                            name="tag_ids[]"
+                            id="postTags"
+                            multiple
+                            size="3">
+
+                            @foreach($tags as $tag)
+                            <option value="{{ $tag->id }}">{{ $tag->name }}</option>
+                            @endforeach
+
+                        </select>
+
+                        <small class="text-secondary">
+                            Tahan Ctrl/Cmd untuk memilih lebih dari satu tag.
+                        </small>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">
                                 Urutan Tampilan
                             </label>
 

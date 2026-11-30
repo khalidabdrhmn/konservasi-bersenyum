@@ -9,6 +9,13 @@
         <a href="{{ route('frontend.posts') }}" class="text-decoration-none">&larr; Kembali ke berita</a>
         <p class="text-secondary mt-4 mb-2">{{ $post->published_at->translatedFormat('d F Y') }}</p>
         <h1 class="section-title mb-4">{{ $post->title }}</h1>
+        @if ($post->tags->count() > 0)
+            <div class="mb-4">
+                @foreach ($post->tags as $tag)
+                    <span class="badge text-bg-light me-1">{{ $tag->name }}</span>
+                @endforeach
+            </div>
+        @endif
         @if ($post->image)
             <img class="img-fluid rounded-4 mb-4" src="{{ Storage::url($post->image) }}" alt="{{ $post->title }}">
         @endif

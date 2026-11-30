@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Division;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use App\Support\ActivityLogger;
 
 class DivisionController extends Controller
 {
@@ -16,7 +17,7 @@ class DivisionController extends Controller
 
     public function data(Request $request)
     {
-        $query = Division::query();
+        $query = Division::query()->withCount('members');
 
         if ($request->filled('search')) {
             $search = $request->search;
@@ -34,7 +35,7 @@ class DivisionController extends Controller
                 'name' => $division->name,
                 'slug' => $division->slug,
                 'description' => $division->description,
-                'member_count' => $division->members()->count(),
+                'member_count' => $division->members_count,
                 'created_at' => $division->created_at,
             ];
         });
@@ -54,14 +55,17 @@ class DivisionController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
+            'management_period_id' => 'nullable|exists:management_periods,id',
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
         ]);
 
-        $validated['slug'] = $this->generateSlug($validated['name']);
+        $validated['slug'] = $this->generateSlug($validated['name'], $validated['management_period_id'] ?? null);
         $validated['user_id'] = auth()->id();
 
         $division = Division::create($validated);
+
+        ActivityLogger::log('divisions.create', $division, ['name' => $division->name]);
 
         return response()->json([
             'success' => true,
@@ -85,17 +89,24 @@ class DivisionController extends Controller
     public function update(Request $request, Division $division)
     {
         $validated = $request->validate([
+            'management_period_id' => 'nullable|exists:management_periods,id',
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
         ]);
 
-        $slug = $division->name === $validated['name'] ? $division->slug : $this->generateSlug($validated['name'], $division->id);
+        $periodId = $validated['management_period_id'] ?? null;
+        $slug = $division->name === $validated['name']
+            ? $division->slug
+            : $this->generateSlug($validated['name'], $periodId, $division->id);
 
         $division->update([
+            'management_period_id' => $periodId,
             'name' => $validated['name'],
             'slug' => $slug,
             'description' => $validated['description'] ?? null,
         ]);
+
+        ActivityLogger::log('divisions.update', $division, ['name' => $division->name]);
 
         return response()->json([
             'success' => true,
@@ -105,6 +116,7 @@ class DivisionController extends Controller
 
     public function destroy(Division $division)
     {
+        ActivityLogger::log('divisions.destroy', $division, ['name' => $division->name]);
         $division->delete();
 
         return response()->json([
@@ -113,12 +125,16 @@ class DivisionController extends Controller
         ]);
     }
 
-    private function generateSlug(string $name, ?int $ignoreId = null): string
+    private function generateSlug(string $name, ?int $periodId = null, ?int $ignoreId = null): string
     {
         $baseSlug = Str::slug($name) ?: 'divisi';
         $slug = $baseSlug;
         $counter = 2;
-        while (Division::where('slug', $slug)->when($ignoreId, fn ($query) => $query->whereKeyNot($ignoreId))->exists()) {
+        while (Division::query()
+            ->when($periodId, fn ($query) => $query->where('management_period_id', $periodId))
+            ->when($ignoreId, fn ($query) => $query->whereKeyNot($ignoreId))
+            ->where('slug', $slug)
+            ->exists()) {
             $slug = $baseSlug.'-'.$counter++;
         }
         return $slug;

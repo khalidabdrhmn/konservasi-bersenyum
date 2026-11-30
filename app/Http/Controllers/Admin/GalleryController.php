@@ -7,6 +7,7 @@ use App\Models\Gallery;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use App\Support\ActivityLogger;
 
 class GalleryController extends Controller
 {
@@ -30,7 +31,7 @@ class GalleryController extends Controller
                     'slug' => $gallery->slug,
                     'description' => $gallery->description,
                     'image' => $gallery->image,
-                    'image_url' => Storage::url($gallery->image),
+                    'image_url' => $gallery->image ? Storage::url($gallery->image) : null,
                     'event_date' => $gallery->event_date?->format('Y-m-d'),
                     'status' => $gallery->status,
                     'sort_order' => $gallery->sort_order,
@@ -50,14 +51,15 @@ class GalleryController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'image' => 'required|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'event_date' => 'nullable|date',
             'status' => 'required|in:draft,published',
             'sort_order' => 'nullable|integer|min:0',
         ]);
 
-        $imagePath = $request->file('image')
-            ->store('galleries', 'public');
+        $imagePath = $request->hasFile('image')
+            ? $request->file('image')->store('galleries', 'public')
+            : null;
 
         $slug = $this->generateSlug($validated['title']);
 
@@ -68,12 +70,16 @@ class GalleryController extends Controller
             'image' => $imagePath,
             'event_date' => $validated['event_date'] ?? null,
             'status' => $validated['status'],
+            // T1.5 — Mirror status legacy ke kolom target (additive).
+            'publication_status' => $validated['status'],
             'published_at' => $validated['status'] === 'published'
                 ? now()
                 : null,
             'sort_order' => $validated['sort_order'] ?? 0,
             'user_id' => auth()->id(),
         ]);
+
+        ActivityLogger::log('galleries.create', $gallery, ['title' => $gallery->title]);
 
         return response()->json([
             'success' => true,
@@ -91,7 +97,7 @@ class GalleryController extends Controller
                 'id' => $gallery->id,
                 'title' => $gallery->title,
                 'description' => $gallery->description,
-                'image_url' => Storage::url($gallery->image),
+                'image_url' => $gallery->image ? Storage::url($gallery->image) : null,
                 'event_date' => $gallery->event_date?->format('Y-m-d'),
                 'status' => $gallery->status,
                 'sort_order' => $gallery->sort_order,
@@ -129,6 +135,8 @@ class GalleryController extends Controller
             'image' => $newImage ?? $oldImage,
             'event_date' => $validated['event_date'] ?? null,
             'status' => $validated['status'],
+            // T1.5 — Jaga sinkronisasi kolom target.
+            'publication_status' => $validated['status'],
             'published_at' => $validated['status'] === 'published'
                 ? ($gallery->published_at ?? now())
                 : null,
@@ -144,6 +152,7 @@ class GalleryController extends Controller
     // Menghapus galeri
     public function destroy(Gallery $gallery)
     {
+        ActivityLogger::log('galleries.destroy', $gallery, ['title' => $gallery->title]);
         $gallery->delete();
 
         return response()->json([

@@ -209,18 +209,17 @@
                     <div class="mb-3">
 
                         <label class="form-label fw-semibold">
-                            Upload Foto
+                            Upload Foto Cover <span class="text-secondary fw-normal">(opsional)</span>
                         </label>
 
                         <input type="file"
                                name="image"
                                id="galleryImage"
                                class="form-control"
-                               accept=".jpg,.jpeg,.png,.webp"
-                               required>
+                               accept=".jpg,.jpeg,.png,.webp">
 
                         <small class="text-secondary">
-                            JPG, JPEG, PNG, WebP. Maksimal 5 MB.
+                            JPG, JPEG, PNG, WebP. Maksimal 5 MB. Kosongkan bila album hanya berisi item media.
                         </small>
 
                     </div>
@@ -676,7 +675,7 @@ document.addEventListener('DOMContentLoaded', function () {
             col.innerHTML = `
                 <div class="card gallery-card shadow-sm">
 
-                    <img src="${escapeHTML(item.image_url)}"
+                    <img src="${item.image_url ? escapeHTML(item.image_url) : 'https://placehold.co/600x400?text=Tanpa+Cover'}"
                          class="gallery-image"
                          alt="${escapeHTML(item.title)}"
                          loading="lazy">
@@ -759,7 +758,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         saveButton.innerHTML = '<i class="bi bi-save me-1"></i> Simpan Foto';
 
-        galleryImage.required = true;
+        galleryImage.required = false;
 
         clearError();
         clearPreview();
@@ -816,11 +815,14 @@ document.addEventListener('DOMContentLoaded', function () {
             clearError();
             clearPreview();
 
-            galleryPreview.src = item.image_url;
-
-            galleryPreview.classList.remove('d-none');
-
-            previewPlaceholder.classList.add('d-none');
+            if (item.image_url) {
+                galleryPreview.src = item.image_url;
+                galleryPreview.classList.remove('d-none');
+                previewPlaceholder.classList.add('d-none');
+            } else {
+                galleryPreview.classList.add('d-none');
+                previewPlaceholder.classList.remove('d-none');
+            }
 
             galleryModal.show();
 

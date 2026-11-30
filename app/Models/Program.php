@@ -47,7 +47,7 @@ class Program extends Model
         return $this->belongsTo(ManagementPeriod::class, 'management_period_id');
     }
 
-    public function category(): BelongsTo
+    public function programCategory(): BelongsTo
     {
         return $this->belongsTo(ProgramCategory::class, 'program_category_id');
     }

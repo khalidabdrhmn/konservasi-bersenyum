@@ -7,6 +7,7 @@ use App\Models\ManagementPeriod;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
+use App\Support\ActivityLogger;
 
 class ManagementPeriodController extends Controller
 {
@@ -79,6 +80,8 @@ class ManagementPeriodController extends Controller
             return ManagementPeriod::create($validated);
         });
 
+        ActivityLogger::log('periods.create', $period, ['name' => $period->name]);
+
         return response()->json([
             'success' => true,
             'message' => 'Periode kepengurusan berhasil ditambahkan!',
@@ -128,6 +131,8 @@ class ManagementPeriodController extends Controller
             $managementPeriod->update($validated);
         });
 
+        ActivityLogger::log('periods.update', $managementPeriod, ['name' => $managementPeriod->name]);
+
         return response()->json([
             'success' => true,
             'message' => 'Periode kepengurusan berhasil diperbarui!',
@@ -149,6 +154,8 @@ class ManagementPeriodController extends Controller
         }
 
         $managementPeriod->delete();
+
+        ActivityLogger::log('periods.destroy', $managementPeriod, ['name' => $managementPeriod->name]);
 
         return response()->json([
             'success' => true,

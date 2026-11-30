@@ -9,7 +9,15 @@ class GalleryController extends Controller
 {
     public function index()
     {
-        $galleries = Gallery::where('status', 'published')
+        $galleries = Gallery::query()
+            ->with('items')
+            ->where(function ($query) {
+                $query->where('publication_status', 'published')
+                    ->orWhere(function ($legacy) {
+                        $legacy->whereNull('publication_status')
+                            ->where('status', 'published');
+                    });
+            })
             ->orderBy('sort_order')
             ->orderByDesc('event_date')
             ->paginate(12);
@@ -19,7 +27,12 @@ class GalleryController extends Controller
 
     public function show(Gallery $gallery)
     {
-        abort_unless($gallery->status === 'published', 404);
+        $isPublished = $gallery->publication_status === 'published'
+            || ($gallery->publication_status === null && $gallery->status === 'published');
+
+        abort_unless($isPublished, 404);
+
+        $gallery->load('items');
 
         return view('frontend.gallery-detail', compact('gallery'));
     }
