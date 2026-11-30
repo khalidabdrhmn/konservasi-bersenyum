@@ -1,4 +1,16 @@
-import { formatAdminDate } from './admin-date.js';
+function formatAdminDate(value) {
+    if (!value) return '-';
+
+    const date = new Date(value);
+
+    if (isNaN(date.getTime())) return '-';
+
+    return new Intl.DateTimeFormat('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+    }).format(date);
+}
 
 (() => {
     const page = location.pathname.split('/').filter(Boolean).pop();

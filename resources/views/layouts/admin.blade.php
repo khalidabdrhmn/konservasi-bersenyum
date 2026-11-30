@@ -1082,7 +1082,10 @@
 
                     // 2. Ganti konten utama
                     contentContainer.innerHTML = newContent.innerHTML;
-
+                    if (pushHistory) {
+                        window.history.pushState({ url: url }, '', url);
+                    }
+        
                     // 3. Perbarui judul tab & navbar
                     document.title = doc.title;
                     if (navbarTitleEl && newNavbarTitle) {
@@ -1168,9 +1171,6 @@
                     }
 
                     // 6. Update URL & status active di sidebar
-                    if (pushHistory) {
-                        window.history.pushState({ url: url }, '', url);
-                    }
                     updateActiveSidebar(url);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
 
