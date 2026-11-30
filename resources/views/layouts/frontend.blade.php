@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -12,32 +11,72 @@
         $logoUrl = ($orgProfile && $orgProfile->logo_path)
             ? asset('storage/' . $orgProfile->logo_path)
             : asset('storage/images/logo.png');
+
+        $siteName = $orgProfile->name ?? 'Konservasi Bersenyum';
+
+        $siteDescription = trim($__env->yieldContent(
+            'meta_description',
+            'Konservasi Bersenyum merupakan organisasi yang menjadi ruang bertumbuh, berkarya, dan berkontribusi bagi masyarakat.'
+        ));
+
+        $currentUrl = url()->current();
     @endphp
 
+    {{-- META --}}
+    <title>@yield('title', 'Konservasi Bersenyum')</title>
+
+    <meta name="description" content="{{ $siteDescription }}">
+    <meta name="keywords" content="Konservasi Bersenyum, KOBE, Temanggung, mahasiswa, organisasi, kegiatan sosial">
+    <meta name="author" content="{{ $siteName }}">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#003359">
+
+    <link rel="canonical" href="{{ $currentUrl }}">
     <link rel="icon" href="{{ $logoUrl }}" type="image/png">
     <link rel="apple-touch-icon" href="{{ $logoUrl }}">
 
-    <title>@yield('title', 'Konservasi Bersenyum')</title>
+    {{-- OPEN GRAPH --}}
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="{{ $siteName }}">
+    <meta property="og:title" content="@yield('title', $siteName)">
+    <meta property="og:description" content="{{ $siteDescription }}">
+    <meta property="og:url" content="{{ $currentUrl }}">
+    <meta property="og:image" content="@yield('meta_image_url', $logoUrl)">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    {{-- TWITTER CARD --}}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('title', $siteName)">
+    <meta name="twitter:description" content="{{ $siteDescription }}">
+    <meta name="twitter:image" content="@yield('meta_image_url', $logoUrl)">
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    @yield('meta_image')
 
+    {{-- FONTS --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    {{-- BOOTSTRAP --}}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <style>
         :root {
-            --primary: #102f50;
-            --primary-dark: #0a2038;
-            --primary-light: #eaf1f7;
-            --gold: #e5b94f;
-            --gold-dark: #b68b2f;
-            --text: #263445;
-            --muted: #718096;
-            --border: #e7edf2;
+            --primary: #003359;
+            --primary-dark: #002642;
+            --primary-light: #eaf1f6;
+
+            --secondary: #FDC72F;
+            --secondary-dark: #e6ae13;
+
+            --text: #263746;
+            --muted: #788795;
+            --border: #e8edf1;
             --white: #ffffff;
+
+            --font-main: 'Inter', sans-serif;
+            --container-width: 1320px;
         }
 
         * {
@@ -49,69 +88,73 @@
         }
 
         body {
-            font-family: 'DM Sans', sans-serif;
+            font-family: var(--font-main);
             color: var(--text);
             background: var(--white);
             overflow-x: hidden;
         }
 
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Manrope', sans-serif;
+        a {
+            text-decoration: none;
+            transition: all .3s ease;
         }
 
-        a {
-            transition: all .25s ease;
+        img {
+            max-width: 100%;
         }
 
         /* =========================
-           TOP BAR
+           TOPBAR
         ========================= */
 
         .topbar {
-            background: var(--primary-dark);
-            color: rgba(255,255,255,.8);
-            padding: 9px 0;
+            background: var(--primary);
+            color: rgba(255,255,255,.85);
             font-size: 12px;
+            padding: 11px 0;
         }
 
         .topbar-content {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 15px;
+            gap: 20px;
         }
 
         .topbar-info {
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 22px;
+            gap: 25px;
         }
 
+        .topbar-info a,
         .topbar-info span {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 9px;
+            color: rgba(255,255,255,.85);
         }
 
         .topbar-info i {
-            color: var(--gold);
+            color: var(--secondary);
+            font-size: 14px;
         }
 
         .topbar-social {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 17px;
         }
 
         .topbar-social a {
             color: white;
             font-size: 14px;
-            text-decoration: none;
         }
 
         .topbar-social a:hover {
-            color: var(--gold);
+            color: var(--secondary);
+            transform: translateY(-2px);
         }
 
         /* =========================
@@ -123,35 +166,29 @@
             top: 0;
             z-index: 1050;
             background: white;
-            border-bottom: 1px solid rgba(16,47,80,.08);
-            box-shadow: 0 5px 22px rgba(10,32,56,.05);
             padding: 0;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(0, 35, 65, .04);
         }
 
         .main-navbar .container {
-            min-height: 84px;
+            min-height: 88px;
             display: flex;
             align-items: center;
         }
 
         .navbar-brand {
-            display: inline-flex;
+            display: flex;
             align-items: center;
             gap: 12px;
             margin: 0;
             padding: 0;
-            color: var(--primary);
-            text-decoration: none;
-            max-width: 310px;
-        }
-
-        .navbar-brand:hover {
-            color: var(--primary);
+            max-width: 300px;
         }
 
         .navbar-logo {
-            width: 49px;
-            height: 49px;
+            width: 52px;
+            height: 52px;
             object-fit: contain;
             flex-shrink: 0;
         }
@@ -164,51 +201,50 @@
 
         .brand-name {
             color: var(--primary);
-            font-family: 'Manrope', sans-serif;
             font-size: 15px;
             font-weight: 800;
-            letter-spacing: .2px;
+            letter-spacing: -.3px;
         }
 
         .brand-caption {
             color: var(--muted);
-            font-size: 10px;
+            font-size: 9px;
             font-weight: 600;
-            letter-spacing: 1.2px;
+            letter-spacing: 1px;
             text-transform: uppercase;
-            margin-top: 3px;
+            margin-top: 4px;
         }
 
         .main-navbar .navbar-nav {
             align-items: center;
-            gap: 5px;
+            gap: 3px;
         }
 
         .main-navbar .nav-link {
             position: relative;
-            color: #455468;
+            color: var(--primary);
             font-size: 13px;
-            font-weight: 700;
-            padding: 32px 12px !important;
-            transition: .25s;
+            font-weight: 600;
+            padding: 34px 13px !important;
+            transition: .3s;
         }
 
         .main-navbar .nav-link::after {
             content: "";
             position: absolute;
-            left: 12px;
-            right: 12px;
-            bottom: 20px;
+            left: 13px;
+            right: 13px;
+            bottom: 23px;
             height: 2px;
-            background: var(--gold);
+            background: var(--secondary);
             transform: scaleX(0);
             transform-origin: left;
-            transition: .25s;
+            transition: .3s;
         }
 
         .main-navbar .nav-link:hover,
         .main-navbar .nav-link.active {
-            color: var(--primary);
+            color: var(--secondary-dark);
         }
 
         .main-navbar .nav-link:hover::after,
@@ -220,13 +256,12 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 9px;
-            margin-left: 18px;
-            padding: 12px 19px;
-            color: white;
-            background: var(--primary);
-            border-radius: 4px;
-            text-decoration: none;
+            gap: 12px;
+            margin-left: 20px;
+            padding: 14px 22px;
+            background: var(--secondary);
+            color: var(--primary-dark);
+            border-radius: 6px;
             font-size: 12px;
             font-weight: 800;
             white-space: nowrap;
@@ -234,49 +269,53 @@
         }
 
         .navbar-contact:hover {
-            color: var(--primary-dark);
-            background: var(--gold);
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
         }
 
         .navbar-toggler {
             border: 1px solid var(--border);
-            border-radius: 4px;
-            padding: 7px 10px;
+            border-radius: 6px;
+            padding: 8px 11px;
         }
 
         .navbar-toggler:focus {
-            box-shadow: 0 0 0 3px rgba(16,47,80,.1);
+            box-shadow: 0 0 0 3px rgba(0, 51, 89, .1);
+        }
+
+        .navbar-toggler-icon {
+            width: 22px;
+            height: 22px;
         }
 
         /* =========================
-           GLOBAL BUTTON
+           GLOBAL COMPONENTS
         ========================= */
 
         .btn-primary-custom {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 9px;
-            background: var(--primary);
-            color: white;
-            border: 1px solid var(--primary);
-            border-radius: 4px;
-            padding: 12px 22px;
+            gap: 10px;
+            padding: 13px 23px;
+            background: var(--secondary);
+            color: var(--primary-dark);
+            border: 1px solid var(--secondary);
+            border-radius: 6px;
             font-size: 13px;
             font-weight: 700;
-            text-decoration: none;
             transition: .3s;
         }
 
         .btn-primary-custom:hover {
-            background: var(--gold);
-            border-color: var(--gold);
-            color: var(--primary-dark);
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
         }
 
         .section-title {
             color: var(--primary);
-            font-family: 'Manrope', sans-serif;
             font-weight: 800;
         }
 
@@ -293,52 +332,64 @@
             overflow: hidden;
             background: var(--primary-dark);
             color: white;
-            padding: 75px 0 0;
+            padding: 80px 0 0;
+        }
+
+        .site-footer::before {
+            content: "";
+            position: absolute;
+            top: -150px;
+            right: -150px;
+            width: 400px;
+            height: 400px;
+            border: 1px solid rgba(255,255,255,.05);
+            border-radius: 50%;
+            pointer-events: none;
         }
 
         .footer-main {
-            padding-bottom: 55px;
+            position: relative;
+            padding-bottom: 65px;
         }
 
         .footer-brand {
             display: flex;
             align-items: center;
-            gap: 13px;
-            margin-bottom: 23px;
+            gap: 14px;
+            margin-bottom: 25px;
         }
 
         .footer-logo {
-            width: 55px;
-            height: 55px;
+            width: 58px;
+            height: 58px;
             object-fit: contain;
             background: white;
-            border-radius: 50%;
-            padding: 5px;
+            border-radius: 8px;
+            padding: 6px;
         }
 
         .footer-brand-name {
             color: white;
-            font-family: 'Manrope', sans-serif;
             font-size: 17px;
             font-weight: 800;
             margin: 0;
         }
 
         .footer-description {
-            max-width: 390px;
-            color: rgba(255,255,255,.62);
+            max-width: 380px;
+            color: rgba(255,255,255,.65);
             font-size: 13px;
             line-height: 1.9;
+            margin-bottom: 25px;
         }
 
         .footer-heading {
             position: relative;
             color: white;
-            font-family: 'Manrope', sans-serif;
             font-size: 15px;
             font-weight: 800;
-            margin-bottom: 27px;
-            padding-bottom: 13px;
+            margin-bottom: 28px;
+            padding-bottom: 14px;
         }
 
         .footer-heading::after {
@@ -346,9 +397,10 @@
             position: absolute;
             left: 0;
             bottom: 0;
-            width: 35px;
+            width: 38px;
             height: 3px;
-            background: var(--gold);
+            background: var(--secondary);
+            border-radius: 3px;
         }
 
         .footer-links {
@@ -358,28 +410,25 @@
         }
 
         .footer-links li {
-            margin-bottom: 13px;
+            margin-bottom: 14px;
         }
 
         .footer-links a {
             display: inline-flex;
             align-items: center;
-            gap: 9px;
+            gap: 10px;
             color: rgba(255,255,255,.65);
             font-size: 13px;
-            text-decoration: none;
         }
 
-        .footer-links a::before {
-            content: "›";
-            color: var(--gold);
-            font-size: 18px;
-            line-height: 10px;
+        .footer-links a i {
+            color: var(--secondary);
+            font-size: 11px;
         }
 
         .footer-links a:hover {
-            color: var(--gold);
-            padding-left: 4px;
+            color: var(--secondary);
+            padding-left: 5px;
         }
 
         .footer-contact-list {
@@ -391,61 +440,69 @@
         .footer-contact-list li {
             display: flex;
             align-items: flex-start;
-            gap: 12px;
+            gap: 13px;
             color: rgba(255,255,255,.68);
             font-size: 13px;
             line-height: 1.8;
-            margin-bottom: 15px;
+            margin-bottom: 17px;
             overflow-wrap: anywhere;
         }
 
         .footer-contact-list i {
-            color: var(--gold);
+            color: var(--secondary);
             font-size: 16px;
             margin-top: 2px;
+        }
+
+        .footer-contact-list a {
+            color: rgba(255,255,255,.68);
+        }
+
+        .footer-contact-list a:hover {
+            color: var(--secondary);
         }
 
         .footer-social {
             display: flex;
             align-items: center;
             gap: 10px;
-            margin-top: 23px;
+            margin-top: 25px;
         }
 
         .footer-social a {
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
             color: white;
-            border: 1px solid rgba(255,255,255,.2);
-            border-radius: 50%;
-            text-decoration: none;
-            transition: .3s;
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 6px;
+            font-size: 14px;
         }
 
         .footer-social a:hover {
-            background: var(--gold);
+            background: var(--secondary);
+            border-color: var(--secondary);
             color: var(--primary-dark);
-            border-color: var(--gold);
             transform: translateY(-3px);
         }
 
         .footer-bottom {
+            position: relative;
             border-top: 1px solid rgba(255,255,255,.12);
-            padding: 20px 0;
+            padding: 22px 0;
         }
 
         .footer-bottom p {
-            color: rgba(255,255,255,.48);
+            color: rgba(255,255,255,.5);
             font-size: 12px;
             margin: 0;
         }
 
         .footer-bottom a {
-            color: var(--gold);
-            text-decoration: none;
+            color: var(--secondary);
         }
 
         /* =========================
@@ -454,18 +511,18 @@
 
         @media (max-width: 1199.98px) {
             .main-navbar .nav-link {
-                padding-left: 8px !important;
-                padding-right: 8px !important;
+                padding-left: 9px !important;
+                padding-right: 9px !important;
                 font-size: 12px;
             }
 
             .navbar-contact {
                 margin-left: 10px;
-                padding: 11px 13px;
+                padding: 12px 15px;
             }
 
             .navbar-brand {
-                max-width: 250px;
+                max-width: 260px;
             }
         }
 
@@ -475,22 +532,22 @@
             }
 
             .main-navbar .container {
-                min-height: 72px;
+                min-height: 75px;
                 flex-wrap: wrap;
             }
 
             .navbar-brand {
-                max-width: calc(100% - 60px);
+                max-width: calc(100% - 65px);
             }
 
             .navbar-logo {
-                width: 42px;
-                height: 42px;
+                width: 45px;
+                height: 45px;
             }
 
             .main-navbar .navbar-collapse {
                 flex-basis: 100%;
-                padding: 10px 0 20px;
+                padding: 10px 0 22px;
             }
 
             .main-navbar .navbar-nav {
@@ -499,7 +556,7 @@
             }
 
             .main-navbar .nav-link {
-                padding: 12px 5px !important;
+                padding: 13px 5px !important;
                 border-bottom: 1px solid var(--border);
             }
 
@@ -508,26 +565,26 @@
             }
 
             .main-navbar .nav-link.active {
-                color: var(--gold-dark);
+                color: var(--secondary-dark);
             }
 
             .navbar-contact {
                 display: inline-flex;
-                margin: 15px 0 0;
+                margin: 17px 0 0;
             }
 
             .site-footer {
-                padding-top: 55px;
+                padding-top: 60px;
             }
         }
 
         @media (max-width: 767.98px) {
             .brand-name {
-                font-size: 12px;
+                font-size: 13px;
             }
 
             .brand-caption {
-                font-size: 9px;
+                font-size: 8px;
             }
 
             .footer-main {
@@ -545,18 +602,18 @@
 
         @media (max-width: 576px) {
             .main-navbar .container {
-                min-height: 62px;
+                min-height: 65px;
                 padding-left: 15px;
                 padding-right: 15px;
             }
 
             .navbar-logo {
-                width: 36px;
-                height: 36px;
+                width: 38px;
+                height: 38px;
             }
 
             .navbar-brand {
-                gap: 8px;
+                gap: 9px;
             }
 
             .brand-name {
@@ -564,8 +621,8 @@
             }
 
             .brand-caption {
-                font-size: 8px;
-                letter-spacing: .8px;
+                font-size: 7px;
+                letter-spacing: .7px;
             }
 
             .footer-brand-name {
@@ -582,37 +639,18 @@
 
             .footer-bottom .text-end {
                 text-align: center !important;
-                margin-top: 8px;
+                margin-top: 9px;
             }
         }
     </style>
 
     @stack('styles')
-
-    <meta name="description"
-          content="@yield('meta_description', 'Konservasi Bersenyum merupakan organisasi yang menjadi ruang bertumbuh, berkarya, dan berkontribusi bagi masyarakat.')">
-
-    <meta name="keywords"
-          content="Konservasi Bersenyum, KOBE, Temanggung, mahasiswa, organisasi, kegiatan sosial">
-
-    <meta name="author" content="Konservasi Bersenyum">
-    <meta name="robots" content="index, follow">
-
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="@yield('title', 'Konservasi Bersenyum')">
-    <meta property="og:description"
-          content="@yield('meta_description', 'Bersama bergerak, membangun asa.')">
-    <meta property="og:url" content="{{ url()->current() }}">
-
-    <meta name="theme-color" content="#102f50">
-
-    @yield('meta_image')
 </head>
 
 <body>
 
 {{-- =========================
-     TOP BAR
+     TOPBAR
 ========================= --}}
 
 <div class="topbar">
@@ -620,11 +658,19 @@
         <div class="topbar-content">
 
             <div class="topbar-info">
+
                 @if($orgProfile?->email)
-                    <span>
+                    <a href="mailto:{{ $orgProfile->email }}">
                         <i class="bi bi-envelope"></i>
                         {{ $orgProfile->email }}
-                    </span>
+                    </a>
+                @endif
+
+                @if($orgProfile?->phone)
+                    <a href="tel:{{ $orgProfile->phone }}">
+                        <i class="bi bi-telephone"></i>
+                        {{ $orgProfile->phone }}
+                    </a>
                 @endif
 
                 @if($orgProfile?->address)
@@ -633,28 +679,43 @@
                         {{ $orgProfile->address }}
                     </span>
                 @endif
+
             </div>
 
             <div class="topbar-social">
+
+                @if($orgProfile?->facebook)
+                    <a href="{{ $orgProfile->facebook }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Facebook">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                @endif
+
                 @if($orgProfile?->instagram)
-                    <a href="{{ $orgProfile->instagram }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <a href="{{ $orgProfile->instagram }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Instagram">
                         <i class="bi bi-instagram"></i>
                     </a>
                 @endif
 
-                @if($orgProfile?->facebook)
-                    <a href="{{ $orgProfile->facebook }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                        <i class="bi bi-facebook"></i>
-                    </a>
-                @endif
                 @if($orgProfile?->youtube)
-                    <a href="{{ $orgProfile->youtube }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                    <a href="{{ $orgProfile->youtube }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="YouTube">
                         <i class="bi bi-youtube"></i>
                     </a>
                 @endif
 
                 @if($orgProfile?->tiktok)
-                    <a href="{{ $orgProfile->tiktok }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                    <a href="{{ $orgProfile->tiktok }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="TikTok">
                         <i class="bi bi-tiktok"></i>
                     </a>
                 @endif
@@ -673,16 +734,18 @@
 <nav class="navbar navbar-expand-lg main-navbar">
     <div class="container">
 
+        {{-- BRAND --}}
+
         <a class="navbar-brand" href="{{ route('frontend.home') }}">
 
             <img
                 src="{{ $logoUrl }}"
-                alt="Logo {{ $orgProfile->name ?? 'Konservasi Bersenyum' }}"
+                alt="Logo {{ $siteName }}"
                 class="navbar-logo">
 
             <span class="brand-text">
                 <span class="brand-name">
-                    {{ strtoupper($orgProfile->name ?? 'KONSERVASI BERSENYUM') }}
+                    {{ strtoupper($siteName) }}
                 </span>
 
                 <span class="brand-caption">
@@ -692,6 +755,8 @@
 
         </a>
 
+
+        {{-- MOBILE TOGGLER --}}
 
         <button
             class="navbar-toggler"
@@ -705,6 +770,8 @@
             <span class="navbar-toggler-icon"></span>
         </button>
 
+
+        {{-- NAVIGATION --}}
 
         <div class="collapse navbar-collapse" id="mainNavbar">
 
@@ -758,19 +825,14 @@
                     </a>
                 </li>
 
-                <li class="nav-item">
-                    <a
-                        class="nav-link {{ request()->routeIs('frontend.contact*') ? 'active' : '' }}"
-                        href="{{ route('frontend.contact') }}">
-                        Kontak
-                    </a>
-                </li>
-
             </ul>
+
+
+            {{-- CONTACT BUTTON --}}
 
             <a href="{{ route('frontend.contact') }}" class="navbar-contact">
                 Hubungi Kami
-                <i class="bi bi-arrow-right"></i>
+                <i class="bi bi-arrow-up-right"></i>
             </a>
 
         </div>
@@ -798,7 +860,7 @@
 
         <div class="row g-5 footer-main">
 
-            {{-- BRAND --}}
+            {{-- ORGANIZATION INFORMATION --}}
 
             <div class="col-lg-5 col-md-6">
 
@@ -806,11 +868,11 @@
 
                     <img
                         src="{{ $logoUrl }}"
-                        alt="Logo Konservasi Bersenyum"
+                        alt="Logo {{ $siteName }}"
                         class="footer-logo">
 
                     <h5 class="footer-brand-name">
-                        {{ $orgProfile->name ?? 'Konservasi Bersenyum' }}
+                        {{ $siteName }}
                     </h5>
 
                 </div>
@@ -821,26 +883,38 @@
 
                 <div class="footer-social">
 
-                    @if($orgProfile?->instagram)
-                        <a href="{{ $orgProfile->instagram }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                            <i class="bi bi-instagram"></i>
-                        </a>
-                    @endif
-
                     @if($orgProfile?->facebook)
-                        <a href="{{ $orgProfile->facebook }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <a href="{{ $orgProfile->facebook }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="Facebook">
                             <i class="bi bi-facebook"></i>
                         </a>
                     @endif
 
+                    @if($orgProfile?->instagram)
+                        <a href="{{ $orgProfile->instagram }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="Instagram">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                    @endif
+
                     @if($orgProfile?->youtube)
-                        <a href="{{ $orgProfile->youtube }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                        <a href="{{ $orgProfile->youtube }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="YouTube">
                             <i class="bi bi-youtube"></i>
                         </a>
                     @endif
 
                     @if($orgProfile?->tiktok)
-                        <a href="{{ $orgProfile->tiktok }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                        <a href="{{ $orgProfile->tiktok }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="TikTok">
                             <i class="bi bi-tiktok"></i>
                         </a>
                     @endif
@@ -861,31 +935,52 @@
                 <ul class="footer-links">
 
                     <li>
-                        <a href="{{ route('frontend.home') }}">Beranda</a>
+                        <a href="{{ route('frontend.home') }}">
+                            <i class="bi bi-chevron-right"></i>
+                            Beranda
+                        </a>
                     </li>
 
                     <li>
-                        <a href="{{ route('frontend.about') }}">Tentang Kami</a>
+                        <a href="{{ route('frontend.about') }}">
+                            <i class="bi bi-chevron-right"></i>
+                            Tentang Kami
+                        </a>
                     </li>
 
                     <li>
-                        <a href="{{ route('frontend.programs') }}">Program</a>
+                        <a href="{{ route('frontend.programs') }}">
+                            <i class="bi bi-chevron-right"></i>
+                            Program
+                        </a>
                     </li>
 
                     <li>
-                        <a href="{{ route('frontend.galleries') }}">Galeri</a>
+                        <a href="{{ route('frontend.galleries') }}">
+                            <i class="bi bi-chevron-right"></i>
+                            Galeri
+                        </a>
                     </li>
 
                     <li>
-                        <a href="{{ route('frontend.kepengurusan') }}">Kepengurusan</a>
+                        <a href="{{ route('frontend.kepengurusan') }}">
+                            <i class="bi bi-chevron-right"></i>
+                            Kepengurusan
+                        </a>
                     </li>
 
                     <li>
-                        <a href="{{ route('frontend.posts') }}">Berita</a>
+                        <a href="{{ route('frontend.posts') }}">
+                            <i class="bi bi-chevron-right"></i>
+                            Berita
+                        </a>
                     </li>
 
                     <li>
-                        <a href="{{ route('frontend.contact') }}">Kontak</a>
+                        <a href="{{ route('frontend.contact') }}">
+                            <i class="bi bi-chevron-right"></i>
+                            Kontak
+                        </a>
                     </li>
 
                 </ul>
@@ -893,7 +988,7 @@
             </div>
 
 
-            {{-- CONTACT --}}
+            {{-- CONTACT INFORMATION --}}
 
             <div class="col-lg-4 col-md-6">
 
@@ -913,14 +1008,26 @@
                     <li>
                         <i class="bi bi-envelope"></i>
                         <span>
-                            {{ $orgProfile->email ?? 'Email organisasi belum tersedia' }}
+                            @if($orgProfile?->email)
+                                <a href="mailto:{{ $orgProfile->email }}">
+                                    {{ $orgProfile->email }}
+                                </a>
+                            @else
+                                Email organisasi belum tersedia
+                            @endif
                         </span>
                     </li>
 
                     <li>
                         <i class="bi bi-telephone"></i>
                         <span>
-                            {{ $orgProfile->phone ?? 'Kontak telepon belum tersedia' }}
+                            @if($orgProfile?->phone)
+                                <a href="tel:{{ $orgProfile->phone }}">
+                                    {{ $orgProfile->phone }}
+                                </a>
+                            @else
+                                Kontak telepon belum tersedia
+                            @endif
                         </span>
                     </li>
 
@@ -936,6 +1043,7 @@
     {{-- COPYRIGHT --}}
 
     <div class="footer-bottom">
+
         <div class="container">
 
             <div class="row align-items-center">
@@ -943,7 +1051,7 @@
                 <div class="col-md-6">
                     <p>
                         &copy; {{ date('Y') }}
-                        {{ $orgProfile->name ?? 'Konservasi Bersenyum' }}.
+                        {{ $siteName }}.
                         All Rights Reserved.
                     </p>
                 </div>
@@ -957,10 +1065,13 @@
             </div>
 
         </div>
+
     </div>
 
 </footer>
 
+
+{{-- JAVASCRIPT --}}
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
