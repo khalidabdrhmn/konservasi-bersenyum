@@ -162,19 +162,41 @@
         ========================= */
 
         .main-navbar {
-            position: sticky;
-            top: 0;
+            position: absolute;
+            top: 40px;
+            left: 0;
+            width: 100%;
             z-index: 1050;
-            background: white;
+            background: transparent;
             padding: 0;
-            border-bottom: 1px solid var(--border);
-            box-shadow: 0 4px 20px rgba(0, 35, 65, .04);
+            border-bottom: 0;
+            box-shadow: none;
         }
 
         .main-navbar .container {
             min-height: 88px;
             display: flex;
             align-items: center;
+        }
+
+        .main-navbar.navbar-overlay .brand-name,
+        .main-navbar.navbar-overlay .nav-link {
+            color: white;
+        }
+
+        .main-navbar.navbar-overlay .brand-caption {
+            color: rgba(255, 255, 255, .72);
+        }
+
+        .main-navbar.navbar-overlay .nav-link:hover,
+        .main-navbar.navbar-overlay .nav-link.active {
+            color: var(--secondary);
+        }
+
+        .main-navbar.navbar-overlay .navbar-toggler {
+            color: white;
+            border-color: rgba(255, 255, 255, .45);
+            filter: invert(1);
         }
 
         .navbar-brand {
@@ -531,6 +553,10 @@
                 display: none;
             }
 
+            .main-navbar {
+                top: 0;
+            }
+
             .main-navbar .container {
                 min-height: 75px;
                 flex-wrap: wrap;
@@ -731,7 +757,7 @@
      NAVBAR
 ========================= --}}
 
-<nav class="navbar navbar-expand-lg main-navbar">
+<nav class="navbar navbar-expand-lg main-navbar {{ request()->routeIs('frontend.home') ? 'navbar-overlay' : '' }}">
     <div class="container">
 
         {{-- BRAND --}}
