@@ -20,8 +20,6 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet"
-      href="{{ asset('css/responsive.css') }}">
 
     <style>
         :root {
@@ -238,10 +236,6 @@
 
     @stack('styles')
 
-    <title>
-        @yield('title', 'Konservasi Bersenyum | Universitas Negeri Semarang')
-    </title>
-
     <meta name="description"
           content="@yield('meta_description', 'Konservasi Bersenyum merupakan organisasi yang bergerak dalam kepedulian lingkungan, pelestarian alam, dan pemberdayaan masyarakat.')">
 
@@ -262,8 +256,6 @@
     <meta name="theme-color" content="#801629">
 
     @yield('meta_image')
-
-    {{-- CSS lama tetap dipertahankan --}}
 </head>
 
 <body>
